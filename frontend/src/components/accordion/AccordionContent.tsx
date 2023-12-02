@@ -1,0 +1,72 @@
+import AccordionContentItem from "./AccordionContentItem";
+import useStore from "../../store";
+
+interface Props {
+  sector_id: string;
+}
+
+const AccordionContent = ({ sector_id }: Props) => {
+  const {
+    works: { data: works },
+    sectorItems: { data: sectorItems },
+    deadlineForTeacher: {
+      data: { passing_rate },
+    },
+  } = useStore();
+
+  const filteredWorks = works.filter((work) => work.sector._id == sector_id);
+
+  return (
+    <div className="accordion-content col-span-full flex flex-col">
+      <div className="grid grid-cols-11 gap-3 px-3 pt-3 mb-2">
+        <div className="col-span-3">
+          <p>Nomi</p>
+        </div>
+        <div className="col-span-3">
+          <p>Text</p>
+        </div>
+        <div className="col-span-2">
+          <p>File</p>
+        </div>
+        <div className="col-span-1">
+          <p>Qo'ygan bali</p>
+        </div>
+        <div className="col-span-1">
+          <p>Qo'yilgan ball</p>
+        </div>
+        <div className="col-span-1">
+          <p>Max ball</p>
+        </div>
+      </div>
+      {!filteredWorks.length ? (
+        <h1 className="text-center text-3xl text-red-500 my-5 font-medium">
+          Bajarilgan ishlar mavjud emas!
+        </h1>
+      ) : (
+        filteredWorks.map((work) => {
+          const maxRate = sectorItems.find((item) => {
+            if (
+              item.sector._id == sector_id &&
+              item._id === work.sector_item._id
+            )
+              return item;
+          })?.rate;
+          return (
+            <AccordionContentItem
+              key={work._id}
+              type={
+                (work.given_rate / (maxRate || 1)) * 100 >= passing_rate
+                  ? "success"
+                  : "danger"
+              }
+              work={work}
+              maxRate={maxRate || 1}
+            />
+          );
+        })
+      )}
+    </div>
+  );
+};
+
+export default AccordionContent;

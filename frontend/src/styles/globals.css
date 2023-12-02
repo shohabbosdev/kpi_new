@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* progress bar */
+progress {
+  @apply h-3 rounded-full overflow-hidden;
+}
+
+progress.danger::-webkit-progress-bar {
+  @apply bg-red-200;
+}
+
+progress.danger::-webkit-progress-value {
+  @apply bg-red-500;
+}
+
+progress.danger::-moz-progress-bar {
+  @apply bg-red-500;
+}
+
+progress.danger::-ms-fill {
+  @apply bg-red-500 border-0;
+}
+
+progress.warning::-webkit-progress-bar {
+  @apply bg-yellow-200;
+}
+
+progress.warning::-webkit-progress-value {
+  @apply bg-yellow-500;
+}
+
+progress.warning::-moz-progress-bar {
+  @apply bg-yellow-500;
+}
+
+progress.warning::-ms-fill {
+  @apply bg-yellow-500 border-0;
+}
+
+progress.success::-webkit-progress-bar {
+  @apply bg-green-200;
+}
+
+progress.success::-webkit-progress-value {
+  @apply bg-green-500;
+}
+
+progress.success::-moz-progress-bar {
+  @apply bg-green-500;
+}
+
+progress.success::-ms-fill {
+  @apply bg-green-500 border-0;
+}
+
+.aside-scrollbars::-webkit-scrollbar {
+  width: 5px;
+}
+
+.aside-scrollbars::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.aside-scrollbars::-webkit-scrollbar-thumb {
+  background-color: darkgrey;
+  outline: 1px solid slategrey;
+  border-radius: 0.25rem;
+}
+
+.profile-dropdown-button:hover .profile-dropdown-menu {
+  display: block;
+}
+
+.accordion label.accordion-item:nth-of-type(odd) {
+  @apply bg-white;
+}
+
+.accordion .accordion-content:nth-of-type(even) {
+  @apply bg-white;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+}
+
+.accordion-checkbox {
+  display: none;
+}
+
+.accordion-checkbox:checked + .accordion-item {
+  @apply !bg-slate-600 text-white;
+}
+.accordion-checkbox:checked + label + .accordion-content {
+  max-height: max-content;
+}
+
+.accordion-content-item {
+  @apply px-3 py-2;
+}
+
+.accordion-checkbox:checked + label .accordion-icon span svg {
+  transform: rotate(180deg);
+}
+
+.accordion-item {
+  @apply border-gray-300 border-t;
+}

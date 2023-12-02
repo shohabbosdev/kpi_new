@@ -1,0 +1,25 @@
+version: '3'
+services:
+  backend:
+    container_name: kpi_backend
+    build: ./backend
+    ports:
+      - "9000:3000"
+    environment: 
+      - PORT=3000
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - DB_URL=${DB_URL}
+    networks:
+     - kpi_network
+  frontend:
+    container_name: kpi_frontend
+    build: ./frontend
+    ports:
+      - "9001:5173"
+    environment:
+      - VITE_REACT_APP_BASE_URL=${VITE_REACT_APP_BASE_URL}
+    networks:
+     - kpi_network
+networks:
+  kpi_network:
+    name: kpi_network

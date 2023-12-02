@@ -1,0 +1,143 @@
+import mongoose from "mongoose";
+import UserSchema from "../models/User";
+import ChairSchema from "../models/Chair";
+import SectorItemsSchema from "../models/SectorItem";
+import WorkSchema from "../models/Work";
+import StatisticsSchema from "../models/Statistics";
+
+export const setStatistics = async (req, res) => {
+  try {
+    const { goat } = req.body;
+    if (goat === "Messi") {
+      const chairs = await ChairSchema.find();
+      const sectorItems = await SectorItemsSchema.find();
+      const statistics = [];
+      for (let i = 0; i < chairs.length; i++) {
+        for (let j = 0; j < sectorItems.length; j++) {
+          statistics.push({
+            faculty: chairs[i].faculty,
+            chair: chairs[i]._id,
+            sectorItem: sectorItems[j]._id,
+            sector: sectorItems[j].sector,
+            given_rate: 0,
+          });
+        }
+      }
+      await StatisticsSchema.insertMany(statistics);
+      return res.json({
+        success: true,
+      });
+    } else {
+      return res.status(401).json({
+        msg: "No Access",
+      });
+    }
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      msg: "Can't set statistics",
+    });
+  }
+};
+
+export const getStatistics = async (req, res) => {
+  try {
+    const params = req.query;
+    const { sector, ...teacherParams } = params;
+
+    const [statistics, worksCount, teachersCount, sectorItemsCount] =
+      await Promise.all([
+        StatisticsSchema.find(params || {}, {
+          __v: 0,
+        }),
+        WorkSchema.countDocuments(params),
+        UserSchema.countDocuments({
+          role: "teacher",
+          ...teacherParams,
+        }),
+        SectorItemsSchema.countDocuments(params),
+      ]);
+
+    res.json({ statistics, worksCount, teachersCount, sectorItemsCount });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      msg: "Can't get statistics",
+    });
+  }
+};
+
+export const setAssess = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+  try {
+    const { id } = req.params;
+    const { sectorItem, chair, given_rate, comment } = req.body;
+    const usersCount = await UserSchema.countDocuments({
+      role: "teacher",
+      chair,
+    });
+
+    if (!usersCount) {
+      throw new Error("Transaction failed in setting rate to work");
+    }
+
+    const [work, statistic] = await Promise.all([
+      await WorkSchema.findOneAndUpdate(
+        { _id: id },
+        {
+          given_rate: given_rate,
+          rated: true,
+          comment,
+        },
+        {
+          new: true,
+          session,
+        }
+      ),
+      await StatisticsSchema.findOneAndUpdate(
+        { sectorItem, chair },
+        {
+          $inc: {
+            given_rate: given_rate / usersCount,
+          },
+        },
+        {
+          new: true,
+          session,
+        }
+      ),
+    ]);
+
+    if (!statistic || !work) {
+      throw new Error("Transaction failed in setting rate to work");
+    }
+
+    await session.commitTransaction();
+    session.endSession();
+
+    return res.json({
+      success: true,
+    });
+  } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
+
+    console.log(error);
+    res.status(500).json({
+      msg: error.message || "Can't set rate to work",
+    });
+  }
+};
+
+export const resetStats = async (req, res) => {
+  try {
+    await StatisticsSchema.updateMany({}, { $set: { given_rate: 0 } });
+
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({
+      msg: "Server error",
+    });
+  }
+};
