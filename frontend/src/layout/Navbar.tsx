@@ -46,9 +46,7 @@ const Navbar = ({
                   />
                 </div>
               )}
-              <span className="px-2 transition-colors hidden sm:block">
-                {user.fullName}
-              </span>
+              <span className="px-2 transition-colors">{user.fullName}</span>
               <span className="justify-center items-center w-6 h-6 inline-flex transition-colors">
                 <Icon size={16} path={mdiChevronDown} />
               </span>

@@ -98,7 +98,7 @@ const Statistics = () => {
 
   return (
     <div className="my-5">
-      <div className="gap-6 justify-between grid grid-cols-3">
+      <div className="gap-6 justify-between grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <DashboardCard
           iconBgColor="bg-blue-100"
           iconColor="text-blue-600"
