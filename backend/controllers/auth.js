@@ -87,7 +87,7 @@ export const login = async (req, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({
-      msg: "Server error",
+      msg: "Server error1",
     });
   }
 };
