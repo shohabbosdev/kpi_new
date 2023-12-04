@@ -47,9 +47,6 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
-    res.status(500).json({
-      msg: "Server error51",
-    });
     const { password, email } = req.body;
     let [deadline, user] = await Promise.all([
       DeadlineSchema.findOne({
