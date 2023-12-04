@@ -5,16 +5,16 @@ import UserDataForm from "./UserDataForm";
 import ResetPasswordForm from "./ResetPasswordForm";
 // import ChangeAvatarForm from "./ChangeAvatarForm";
 import ShowAvatar from "./ShowAvatar";
-import getFaculties from "../../lib/getFaculties";
-import getChairs from "../../lib/getChairs";
 import Loader from "../../components/Loader";
 import useFetch from "../../hooks/useFetch";
+import { mainGet } from "../../lib/main";
+import { ENDPOINTS } from "../../config/endpoints";
 
 const Profile = () => {
   // const [files, setFiles] = React.useState<any[]>([]);
   const needs = {
-    chairs: getChairs,
-    faculties: getFaculties,
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
   };
 
   const store = useFetch<

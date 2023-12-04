@@ -1,16 +1,14 @@
 import React, { ChangeEvent } from "react";
-import getUsers from "../../lib/getUsers";
 import useFetch from "../../hooks/useFetch";
-import getFaculties from "../../lib/getFaculties";
-import getSectors from "../../lib/getSectors";
-import getChairs from "../../lib/getChairs";
 import Select from "../../components/Select";
 import Input from "../../components/Input";
 import Pagination from "../../components/Pagination";
 import { Link } from "react-router-dom";
 import Icon from "../../components/Icon";
 import { mdiDelete, mdiPencil } from "@mdi/js";
-import deleteUser from "../../lib/deleteUser";
+import { authDelete, authGet } from "../../lib/auth";
+import { ENDPOINTS } from "../../config/endpoints";
+import { mainGet } from "../../lib/main";
 
 interface Params {
   limit: number;
@@ -40,9 +38,9 @@ const Users = () => {
   };
   const [total, setTotal] = React.useState(0);
   const needs = {
-    faculties: getFaculties,
-    sectors: getSectors,
-    chairs: getChairs,
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
   };
   const store = useFetch<
     | "stats"
@@ -54,7 +52,9 @@ const Users = () => {
   const { faculties, sectors, chairs } = store;
   React.useEffect(() => {
     (async () => {
-      const res = await getUsers();
+      const res = await authGet<{ users: User[]; total: number }, {}>(
+        ENDPOINTS.USERS
+      );
       setUsers(res.users);
       setTotal(res.total);
     })();
@@ -64,7 +64,10 @@ const Users = () => {
       ...prev,
       page: 1,
     }));
-    const res = await getUsers({ ...params, page: 1 });
+    const res = await mainGet<{ users: User[]; total: number }, {}>(
+      ENDPOINTS.USERS,
+      { ...params, page: 1 }
+    );
     setUsers(res.users);
     setTotal(res.total);
   };
@@ -197,9 +200,11 @@ const Users = () => {
                       <button
                         onClick={() => {
                           if (confirm("Rostdan o'chirmoqchimisiz")) {
-                            deleteUser(user._id).then((res) => {
-                              console.log(res);
-                            });
+                            authDelete(user._id, ENDPOINTS.DELETE).then(
+                              (res) => {
+                                console.log(res);
+                              }
+                            );
                           }
                         }}
                       >

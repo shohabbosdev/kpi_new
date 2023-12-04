@@ -1,7 +1,5 @@
-// import { mdiLogout } from "@mdi/js";
 import { NavLink } from "react-router-dom";
 import Icon from "../components/Icon";
-// import logout from "../utils/logout";
 import menuItems from "../config/menuItems";
 import useStore from "../store";
 
@@ -11,7 +9,6 @@ interface Props {
 
 const Aside = ({ sidebarOpen }: Props) => {
   const { user } = useStore();
-  // const navigate = useNavigate();
   return (
     <aside
       className={`${

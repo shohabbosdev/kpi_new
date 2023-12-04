@@ -1,14 +1,13 @@
 import React, { ChangeEvent } from "react";
 import Input from "../../components/Input";
-import getFaculties from "../../lib/getFaculties";
-import getSectors from "../../lib/getSectors";
-import getChairs from "../../lib/getChairs";
 import Select from "../../components/Select";
 import useFetch from "../../hooks/useFetch";
 import { roles } from "../../config/roles";
-import registerUser from "../../lib/registerUser";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { ENDPOINTS } from "../../config/endpoints";
+import { mainGet } from "../../lib/main";
+import { authPost } from "../../lib/auth";
 
 interface Data {
   email: string;
@@ -24,9 +23,9 @@ interface Data {
 const CreateUsers = () => {
   const navigate = useNavigate();
   const needs = {
-    faculties: getFaculties,
-    sectors: getSectors,
-    chairs: getChairs,
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
   };
   const store = useFetch<
     | "stats"
@@ -58,10 +57,8 @@ const CreateUsers = () => {
   };
   const handleSubmit = async () => {
     try {
-      const res = await registerUser(data);
-      if (res._id) {
-        navigate("/users");
-      }
+      await authPost<User, typeof data, {}>(data, ENDPOINTS.REGISTER);
+      navigate("/users");
     } catch (error: any) {
       toast.error(error.response.data?.msg || "No'malum xatolik");
       console.log(error);

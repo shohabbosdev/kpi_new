@@ -1,12 +1,7 @@
 import Sector from "./sector";
-import getSectors from "../../lib/getSectors";
 import Loader from "../../components/Loader";
-import getChairs from "../../lib/getChairs";
-import getStats from "../../lib/getStats";
-import getSectorItems from "../../lib/getSectorItems";
 import useFetch from "../../hooks/useFetch";
 import Faculty from "./faculty";
-import getFaculties from "../../lib/getFaculties";
 import Chair from "./chair";
 import DashboardCard from "../../components/DashboardCard";
 import {
@@ -17,13 +12,16 @@ import {
 } from "@mdi/js";
 import calcSectorsRate from "../../utils/calcSectorsRate";
 import { sum } from "../../utils/sum";
+import { mainGet } from "../../lib/main";
+import { ENDPOINTS } from "../../config/endpoints";
 
 const Statistics = () => {
   const needs = {
-    chairs: getChairs,
-    sectors: getSectors,
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
     stats: () =>
-      getStats(
+      mainGet(
+        ENDPOINTS.STATISTICS,
         user.role === "manager"
           ? { sector: user.sector }
           : user.role === "faculty_manager"
@@ -35,8 +33,8 @@ const Statistics = () => {
             }
           : {}
       ),
-    sectorItems: getSectorItems,
-    faculties: getFaculties,
+    sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
   };
   const store = useFetch<
     "deadlineForTeacher" | "works" | "deadlineForAssessor"

@@ -2,12 +2,12 @@ import React from "react";
 import Icon from "../components/Icon";
 import { mdiCalendarMonth, mdiCheckboxMultipleMarkedOutline } from "@mdi/js";
 import { formatDate } from "../utils/formatDate";
-import setDeadline from "../lib/setDeadline";
 import ButtonLoader from "../components/BtnLoader";
 import Loader from "../components/Loader";
 import useStore from "../store";
-import getDeadline from "../lib/getDeadline";
 import toast from "react-hot-toast";
+import { mainGet, mainUpdate } from "../lib/main";
+import { ENDPOINTS } from "../config/endpoints";
 
 const DeadlineComponent = ({ type }: { type: "teacher" | "assessor" }) => {
   const {
@@ -35,9 +35,13 @@ const DeadlineComponent = ({ type }: { type: "teacher" | "assessor" }) => {
           type === "teacher" ? "deadlineForTeacher" : "deadlineForAssessor"
         );
         (async function () {
-          const deadline = await getDeadline({
-            for: type === "teacher" ? "teacher" : "assessor",
-          });
+          const deadline = await mainGet<Deadline, { for: string }>(
+            ENDPOINTS.DEADLINE,
+            {
+              for: type === "teacher" ? "teacher" : "assessor",
+            }
+          );
+
           if (deadline) {
             setData(
               type === "teacher" ? "deadlineForTeacher" : "deadlineForAssessor",
@@ -74,9 +78,13 @@ const DeadlineComponent = ({ type }: { type: "teacher" | "assessor" }) => {
     const data = Object.fromEntries(formData.entries());
     setLoading(true);
     try {
-      const res = await setDeadline(data, {
-        for: type === "teacher" ? "teacher" : "assessor",
-      });
+      const res = await mainUpdate<Deadline, typeof data, {}>(
+        ENDPOINTS.DEADLINE,
+        data,
+        {
+          for: type === "teacher" ? "teacher" : "assessor",
+        }
+      );
       setData(
         type === "teacher" ? "deadlineForTeacher" : "deadlineForAssessor",
         {

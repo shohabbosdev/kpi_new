@@ -7,8 +7,9 @@ import Select from "../../../../components/Select";
 import { Link } from "react-router-dom";
 import Icon from "../../../../components/Icon";
 import sliceString from "../../../../utils/sliceString";
-import axios from "../../../../api";
 import useStore from "../../../../store";
+import { mainDelete } from "../../../../lib/main";
+import { ENDPOINTS } from "../../../../config/endpoints";
 
 interface Props {
   sectors: Sector[];
@@ -29,7 +30,10 @@ const DoneWorks = ({ works, sectors, deadlineOver }: Props) => {
   const handleDelete = async (id: string) => {
     if (confirm("Rostdan o'chirmoqchimisiz")) {
       try {
-        const { data } = await axios.delete(`/work/${id}`);
+        const data = await mainDelete<{ success: boolean }, {}>(
+          id,
+          ENDPOINTS.WORKS
+        );
         if (data.success) {
           setData(
             "works",

@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import CardWrapper from "../../components/CardWrapper";
 import Input from "../../components/Input";
 import ButtonLoader from "../../components/BtnLoader";
-import resetPassword from "../../lib/resetPassword";
+import { authPost } from "../../lib/auth";
 
 const ResetPasswordForm = ({ user }: { user: User }) => {
   const [loading, setLoading] = React.useState(false);
@@ -20,8 +20,12 @@ const ResetPasswordForm = ({ user }: { user: User }) => {
     }
     setLoading(true);
     try {
-      const res = await resetPassword({ ...data, email: user.email });
-      if (res.status === 200) {
+      const params = { ...data, email: user.email };
+      const res = await authPost<{ success: boolean }, typeof params, {}>(
+        params,
+        "/reset"
+      );
+      if (res.success) {
         toast.success("Parol muvaffaqiyatli yangilandi");
         setTimeout(() => {
           navigate("/");

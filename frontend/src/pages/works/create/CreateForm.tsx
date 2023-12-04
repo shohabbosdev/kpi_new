@@ -8,10 +8,11 @@ import Icon from "../../../components/Icon";
 import Select from "../../../components/Select";
 import filterSectorItems from "../../../utils/filterSectorItems";
 import Input from "../../../components/Input";
-import addWork from "../../../lib/addWork";
 import useStore from "../../../store";
 import ButtonLoader from "../../../components/BtnLoader";
 import toast from "react-hot-toast";
+import { mainPost } from "../../../lib/main";
+import { ENDPOINTS } from "../../../config/endpoints";
 
 const CreateForm = ({
   sector_id,
@@ -85,7 +86,11 @@ const CreateForm = ({
 
     try {
       setSubmitLoading(true);
-      const res = await addWork(data);
+      const res = await mainPost<Works, typeof data, {}>(
+        data,
+        ENDPOINTS.WORKS,
+        {}
+      );
       if (res._id) {
         setData("works", [...works, res]);
         navigate("/works");

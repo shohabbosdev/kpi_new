@@ -1,14 +1,12 @@
 import React, { ChangeEvent } from "react";
 import Input from "../../components/Input";
-import getFaculties from "../../lib/getFaculties";
-import getSectors from "../../lib/getSectors";
-import getChairs from "../../lib/getChairs";
 import Select from "../../components/Select";
 import useFetch from "../../hooks/useFetch";
 import { roles } from "../../config/roles";
 import { useNavigate, useParams } from "react-router-dom";
-import getUser from "../../lib/getUser";
-import updateUserByAdmin from "../../lib/updateUserByAdmin";
+import { mainGet } from "../../lib/main";
+import { ENDPOINTS } from "../../config/endpoints";
+import { authGetOne, authUpdate } from "../../lib/auth";
 
 interface Data {
   email: string;
@@ -25,9 +23,9 @@ const UpdateUser = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const needs = {
-    faculties: getFaculties,
-    sectors: getSectors,
-    chairs: getChairs,
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
   };
   const store = useFetch<
     | "stats"
@@ -58,14 +56,16 @@ const UpdateUser = () => {
     }));
   };
   const handleSubmit = async () => {
-    updateUserByAdmin(data, id!).then((res) => {
-      console.log(res);
+    authUpdate(`/update/${id}`, data).then(() => {
       navigate("/users");
     });
   };
 
   React.useLayoutEffect(() => {
-    getUser<{}>(id as string)
+    authGetOne<{ user: User; works?: Works[] }, {}>(
+      id as string,
+      ENDPOINTS.USERS
+    )
       .then(({ user: res }) => {
         setData({
           chair: res.chair?._id || "",

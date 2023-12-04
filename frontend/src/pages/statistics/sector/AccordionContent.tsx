@@ -34,13 +34,6 @@ const SectorAccordionContent = ({ sector_id, statItems }: Props) => {
         .filter((item) => item.sector._id === sector_id)
         .map((item) => {
           const maxRate = item.rate || 0;
-          // const given_rate =
-          //   sum(
-          //     statItems.filter((stat) => stat.sectorItem === item._id),
-          //     "given_rate",
-          //     0
-          //   ) / chairs.length;
-
           const given_rate =
             user.role === "chair_manager"
               ? sum(

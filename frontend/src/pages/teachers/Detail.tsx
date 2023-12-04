@@ -7,15 +7,15 @@ import {
   mdiPercentOutline,
 } from "@mdi/js";
 
-import getUser from "../../lib/getUser";
+import { authGetOne } from "../../lib/auth";
 import Loader from "../../components/Loader";
 import avatar from "../../assets/avater.png";
 import DashboardCard from "../../components/DashboardCard";
 import useFetch from "../../hooks/useFetch";
-import getSectorItems from "../../lib/getSectorItems";
 import Accordion from "./Accordion";
-import getSectors from "../../lib/getSectors";
 import { sum } from "../../utils/sum";
+import { mainGet } from "../../lib/main";
+import { ENDPOINTS } from "../../config/endpoints";
 
 const Detail = () => {
   const { id } = useParams();
@@ -25,8 +25,8 @@ const Detail = () => {
   const [error, setError] = React.useState(null);
 
   const needs = {
-    sectorItems: getSectorItems,
-    sectors: getSectors,
+    sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
   };
   const store = useFetch<
     | "deadlineForTeacher"
@@ -40,7 +40,11 @@ const Detail = () => {
 
   React.useEffect(() => {
     setLoading(true);
-    getUser(id as string, { works: true })
+    authGetOne<{ user: User; works?: Works[] }, { works: boolean }>(
+      id as string,
+      ENDPOINTS.USERS,
+      { works: true }
+    )
       .then((res) => {
         setUser(res.user);
         setWorks(res.works!);

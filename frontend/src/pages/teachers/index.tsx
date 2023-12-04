@@ -4,14 +4,11 @@ import { Link } from "react-router-dom";
 
 import SectionTitle from "../../components/SectionTitle";
 import MyTable from "../../components/MyTable";
-import getFaculties from "../../lib/getFaculties";
-import getChairs from "../../lib/getChairs";
 import useFetch from "../../hooks/useFetch";
 import Select from "../../components/Select";
 import sliceString from "../../utils/sliceString";
 import Pagination from "../../components/Pagination";
 import avatar from "../../assets/avater.png";
-import getUsersWithRate from "../../lib/getUsersWithRate";
 import Loader from "../../components/Loader";
 import ButtonLoader from "../../components/BtnLoader";
 import Input from "../../components/Input";
@@ -19,7 +16,9 @@ import useDebounce from "../../hooks/useDebounce";
 import exportExcel from "../../lib/exportExcel";
 import { toast } from "react-hot-toast";
 import Icon from "../../components/Icon";
-import deleteUser from "../../lib/deleteUser";
+import { authDelete, authGet } from "../../lib/auth";
+import { ENDPOINTS } from "../../config/endpoints";
+import { mainGet } from "../../lib/main";
 
 interface Params {
   faculty: string;
@@ -33,8 +32,8 @@ const Teachers = () => {
   const firstFetch = React.useRef(true);
   const fetchWithoutPage = React.useRef(false);
   const needs = {
-    faculties: getFaculties,
-    chairs: getChairs,
+    faculties: () => mainGet(ENDPOINTS.FACULTIES),
+    chairs: () => mainGet(ENDPOINTS.CHAIRS),
   };
   const store = useFetch<
     | "stats"
@@ -80,7 +79,10 @@ const Teachers = () => {
           usersLoading: true,
         });
         try {
-          const res = await getUsersWithRate(params);
+          const res = await authGet<{ total: number; users: User[] }, {}>(
+            ENDPOINTS.USERS_WORKS,
+            params
+          );
           setUsers(res.users);
           setTotal(res.total);
         } catch (error: any) {
@@ -103,7 +105,10 @@ const Teachers = () => {
       fetchWithoutPage.current = true;
       (async () => {
         try {
-          const res = await getUsersWithRate({ ...params, page: 1 });
+          const res = await authGet<{ total: number; users: User[] }, {}>(
+            ENDPOINTS.USERS_WORKS,
+            { ...params, page: 1 }
+          );
           setUsers(res.users);
           setTotal(res.total);
         } catch (error: any) {
@@ -325,7 +330,7 @@ const Teachers = () => {
                 <button
                   onClick={() => {
                     if (confirm("Rostdan o'chirmoqchimisiz")) {
-                      deleteUser(data._id)
+                      authDelete(data._id, ENDPOINTS.DELETE)
                         .then(() => {
                           toast.success(
                             "Foydalanuvchi muvaffaqiyatli o'chirildi"

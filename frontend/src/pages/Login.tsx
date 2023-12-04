@@ -4,7 +4,8 @@ import ButtonLoader from "../components/BtnLoader";
 import useStore from "../store";
 import { formatDate } from "../utils/formatDate";
 import { toast } from "react-hot-toast";
-import login from "../lib/login";
+import { authPost } from "../lib/auth";
+import { ENDPOINTS } from "../config/endpoints";
 
 const Login = () => {
   const { setUser, setData } = useStore();
@@ -17,7 +18,15 @@ const Login = () => {
 
     try {
       setLoading(true);
-      const data = await login({ email, password });
+
+      const data = await authPost<
+        User & { deadline: Deadline } & { token: string },
+        {
+          email: FormDataEntryValue | undefined;
+          password: FormDataEntryValue | undefined;
+        },
+        {}
+      >({ email, password }, ENDPOINTS.LOGIN);
       if (data.token) {
         const { token, deadline, ...userData } = data;
         setData(

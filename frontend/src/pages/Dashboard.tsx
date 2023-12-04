@@ -5,19 +5,18 @@ import {
   mdiPercentOutline,
 } from "@mdi/js";
 import Accordion from "../components/accordion";
-import getSectors from "../lib/getSectors";
-import getSectorItems from "../lib/getSectorItems";
-import getWorks from "../lib/getWorks";
 import DashboardCard from "../components/DashboardCard";
 import Loader from "../components/Loader";
 import { sum } from "../utils/sum";
 import useFetch from "../hooks/useFetch";
+import { ENDPOINTS } from "../config/endpoints";
+import { mainGet } from "../lib/main";
 
 const Dashboard = () => {
   const needs = {
-    sectorItems: getSectorItems,
-    sectors: getSectors,
-    works: getWorks,
+    sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
+    works: () => mainGet(ENDPOINTS.WORKS),
   };
   const store = useFetch<
     | "faculties"

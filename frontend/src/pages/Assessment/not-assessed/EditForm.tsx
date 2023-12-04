@@ -5,9 +5,10 @@ import Textarea from "../../../components/Textarea";
 import Select from "../../../components/Select";
 import Input from "../../../components/Input";
 import ButtonLoader from "../../../components/BtnLoader";
-import updateWork from "../../../lib/updateWork";
 import useStore from "../../../store";
 import toast from "react-hot-toast";
+import { mainUpdate } from "../../../lib/main";
+import { ENDPOINTS } from "../../../config/endpoints";
 
 const EditForm = ({
   sectors,
@@ -51,15 +52,15 @@ const EditForm = ({
     }
 
     try {
-      const res = await updateWork(
-        id,
-        {
-          comment: data.comment,
-          chair: work.chair,
-          sectorItem: work.sector_item._id,
-          given_rate: data.given_rate,
-        },
-        "/statistics"
+      const params = {
+        comment: data.comment,
+        chair: work.chair,
+        sectorItem: work.sector_item._id,
+        given_rate: data.given_rate,
+      };
+      const res = await mainUpdate<{ success: boolean }, typeof params, {}>(
+        `${ENDPOINTS.STATISTICS}/${id}`,
+        params
       );
       if (res.success) {
         const newWorks = works.data.map((work) => {

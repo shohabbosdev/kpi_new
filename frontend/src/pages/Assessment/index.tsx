@@ -1,11 +1,11 @@
+import React from "react";
+
 import Assessed from "./assessed";
 import NotAssessed from "./not-assessed";
-
-import getWorks from "../../lib/getWorks";
 import Loader from "../../components/Loader";
-import React from "react";
-import getSectors from "../../lib/getSectors";
 import useFetch from "../../hooks/useFetch";
+import { mainGet } from "../../lib/main";
+import { ENDPOINTS } from "../../config/endpoints";
 
 const fetchData = async <T,>(
   params: T,
@@ -32,7 +32,13 @@ const fetchData = async <T,>(
     [`${key}Loading`]: true,
   }));
   try {
-    const data = await getWorks(params);
+    const data = await mainGet<
+      {
+        total: number;
+        works: Works[];
+      },
+      typeof params
+    >(ENDPOINTS.WORKS, params);
     setData((prev) => ({
       ...prev,
       [key]: data.works,
@@ -87,7 +93,7 @@ const Assessment = () => {
     notAssessed: number;
   }>({ assessed: 0, notAssessed: 0 });
   const needs = {
-    sectors: getSectors,
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
   };
   const store = useFetch<
     | "sectorItems"
@@ -102,20 +108,6 @@ const Assessment = () => {
     sectors: { data: sectors, loading: sectorsLoading, error: sectorsError },
     deadlineForAssessor: { data: deadline },
   } = store;
-
-  // React.useEffect(() => {
-  //   if (!sectors.length) {
-  //     setStoreLoading("sectors");
-  //     (async () => {
-  //       try {
-  //         const sectors = await getSectors();
-  //         setData("sectors", sectors);
-  //       } catch (error: any) {
-  //         setStoreError(error.response.data.msg || "Xatolik", "sectors");
-  //       }
-  //     })();
-  //   }
-  // }, []);
 
   React.useEffect(() => {
     fetchData(

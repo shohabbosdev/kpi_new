@@ -310,7 +310,7 @@ export const resetPassword = async (req, res) => {
       expiresIn: "1d",
     });
     res.json({
-      token,
+      success: true,
     });
   } catch (error) {
     console.log(error);

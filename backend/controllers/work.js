@@ -113,9 +113,7 @@ export const updateWork = async (req, res) => {
       });
     }
 
-    return res.json({
-      success: true,
-    });
+    return res.json(work);
   } catch (error) {
     console.log(error);
     res.status(500).json({

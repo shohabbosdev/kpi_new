@@ -6,19 +6,28 @@ import Textarea from "../../../components/Textarea";
 import Icon from "../../../components/Icon";
 import Select from "../../../components/Select";
 import Input from "../../../components/Input";
-import updateWork from "../../../lib/updateWork";
 import ButtonLoader from "../../../components/BtnLoader";
 import toast from "react-hot-toast";
+import { mainUpdate } from "../../../lib/main";
+import { ENDPOINTS } from "../../../config/endpoints";
+import { StoreKeyOf, StoreProps } from "../../../store";
 
 const EditForm = ({
   sectors,
   sectorItems,
   work,
+  works,
+  setData,
   id,
 }: {
   sectors: Sector[];
   sectorItems: SectorItems[];
   work: Works;
+  works: Works[];
+  setData: <Type extends StoreKeyOf>(
+    key: Type,
+    data: StoreProps[Type]["data"]
+  ) => void;
   id: string;
 }) => {
   const navigate = useNavigate();
@@ -70,10 +79,24 @@ const EditForm = ({
 
     try {
       setButtonLoading(true);
-      const res = await updateWork(id, data, "/work");
-      if (res.success) {
-        navigate("/works");
-      }
+      const res = await mainUpdate<Works, typeof data, {}>(
+        `${ENDPOINTS.WORKS}/${id}`,
+        data
+      );
+      setData(
+        "works",
+        works.map((work) =>
+          work._id === res._id
+            ? {
+                ...work,
+                files: res.files,
+                self_rate: res.self_rate,
+                text: res.text,
+              }
+            : work
+        )
+      );
+      navigate("/works");
     } catch (error: any) {
       console.log(error);
       toast.error(

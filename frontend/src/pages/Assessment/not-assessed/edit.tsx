@@ -1,11 +1,10 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import getWork from "../../../lib/getWork";
-import getSectors from "../../../lib/getSectors";
-import getSectorItems from "../../../lib/getSectorItems";
 import EditForm from "./EditForm";
 import Loader from "../../../components/Loader";
 import useFetch from "../../../hooks/useFetch";
+import { mainGet, mainGetOne } from "../../../lib/main";
+import { ENDPOINTS } from "../../../config/endpoints";
 
 const SetAssessment = () => {
   const { id } = useParams();
@@ -13,8 +12,8 @@ const SetAssessment = () => {
   const [error, setError] = React.useState("");
   const [work, setWork] = React.useState<Works>({} as Works);
   const needs = {
-    sectors: getSectors,
-    sectorItems: getSectorItems,
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
+    sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
   };
   const store = useFetch<
     | "deadlineForTeacher"
@@ -29,7 +28,7 @@ const SetAssessment = () => {
     (async () => {
       setLoading(true);
       try {
-        const work = await getWork(id as string);
+        const work = await mainGetOne<Works, {}>(id as string, ENDPOINTS.WORKS);
         setWork(work);
       } catch (error: any) {
         console.log(error);
@@ -37,32 +36,6 @@ const SetAssessment = () => {
       } finally {
         setLoading(false);
       }
-
-      // if (!sectors.data.length) {
-      //   setStoreLoading("sectors");
-      //   try {
-      //     const data = await getSectors();
-      //     setData("sectors", data);
-      //   } catch (error: any) {
-      //     setStoreError(
-      //       error.response.data || error.response.data.msg,
-      //       "sectors"
-      //     );
-      //   }
-      // }
-
-      // if (!sectorItems.data.length) {
-      //   setStoreLoading("sectorItems");
-      //   try {
-      //     const data = await getSectorItems();
-      //     setData("sectorItems", data);
-      //   } catch (error: any) {
-      //     setStoreError(
-      //       error.response.data || error.response.data.msg,
-      //       "sectors"
-      //     );
-      //   }
-      // }
     })();
   }, []);
 

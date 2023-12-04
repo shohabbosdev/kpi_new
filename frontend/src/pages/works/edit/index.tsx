@@ -1,11 +1,10 @@
 import EditForm from "./EditForm";
 import { useParams } from "react-router-dom";
 import React from "react";
-import getSectors from "../../../lib/getSectors";
-import getSectorItems from "../../../lib/getSectorItems";
-import getWork from "../../../lib/getWork";
 import Loader from "../../../components/Loader";
 import useFetch from "../../../hooks/useFetch";
+import { mainGet, mainGetOne } from "../../../lib/main";
+import { ENDPOINTS } from "../../../config/endpoints";
 
 const fetchData = async (
   setWork: (value: Works) => void,
@@ -13,11 +12,9 @@ const fetchData = async (
   setLoading: (value: boolean) => void,
   setError: (value: null | string) => void
 ) => {
-  const workData = getWork(id);
   try {
     setLoading(true);
-
-    const [work]: [work: Works] = await Promise.all([workData]);
+    const work = await mainGetOne<Works, {}>(id as string, ENDPOINTS.WORKS);
 
     setWork(work);
   } catch (error: any) {
@@ -36,8 +33,8 @@ const EditWorkPage = () => {
   const [work, setWork] = React.useState<Works>({} as Works);
 
   const needs = {
-    sectorItems: getSectorItems,
-    sectors: getSectors,
+    sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
+    sectors: () => mainGet(ENDPOINTS.SECTORS),
   };
   const store = useFetch<
     | "faculties"
@@ -51,6 +48,8 @@ const EditWorkPage = () => {
   const {
     sectors: { data: sectors },
     sectorItems: { data: sectorItems },
+    works: { data: works },
+    setData,
   } = store;
 
   React.useEffect(() => {
@@ -78,6 +77,8 @@ const EditWorkPage = () => {
           sectorItems={sectorItems}
           sectors={sectors}
           work={work}
+          works={works}
+          setData={setData}
           id={id!}
         />
       )}
