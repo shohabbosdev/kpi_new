@@ -48,6 +48,9 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { password, email } = req.body;
+    res.status(422).json({
+      msg: password,
+    });
     let [deadline, user] = await Promise.all([
       DeadlineSchema.findOne({
         for: req.role === "assessor" ? "assessor" : "teacher",
@@ -87,7 +90,7 @@ export const login = async (req, res) => {
   } catch (error) {
     console.log(error);
     res.status(500).json({
-      msg: "Server error1",
+      msg: "Server error90",
     });
   }
 };
