@@ -9,8 +9,8 @@ services:
       - PORT=3000
       - JWT_SECRET_KEY=${JWT_SECRET_KEY}
       - DB_URL=${DB_URL}
-    networks:
-     - kpi_network
+    # networks:
+    #  - kpi_network
 #   frontend:
 #     container_name: kpi_frontend
 #     build: ./frontend
