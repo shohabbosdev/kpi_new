@@ -4,7 +4,7 @@ services:
     container_name: kpi_backend
     build: ./backend
     ports:
-      - "9000:3000"
+      - "9050:3000"
     environment: 
       - PORT=3000
       - JWT_SECRET_KEY=${JWT_SECRET_KEY}
