@@ -2,7 +2,7 @@ import api from "axios";
 // const BASE_URL = `${import.meta.env.VITE_REACT_APP_BASE_URL}/auth`;
 
 const auth = api.create({
-  baseURL: "https://tsc.jbnuu.uz",
+  baseURL: "https://tsc.jbnuu.uz/auth",
   headers: {
     "Content-Type": "application/json",
     Authorization: `Bearer ${window.localStorage.getItem("token")}`,
