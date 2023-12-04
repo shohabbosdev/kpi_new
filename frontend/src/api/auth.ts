@@ -5,7 +5,7 @@ const auth = api.create({
   baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
-    Authorization: BASE_URL + `Bearer ${window.localStorage.getItem("token")}`,
+    // Authorization: `Bearer ${window.localStorage.getItem("token")}`,
   },
 });
 
