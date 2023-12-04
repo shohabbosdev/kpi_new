@@ -15,7 +15,8 @@ const Login = () => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const { email, password } = Object.fromEntries(formData.entries());
-
+    console.log(email);
+    console.log(password);
     try {
       setLoading(true);
 
