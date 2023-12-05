@@ -7,8 +7,8 @@ services:
       - "9050:3000"
     environment: 
       - PORT=3000
-      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
-      - DB_URL=${DB_URL}
+      - JWT_SECRET_KEY=KPI_JWT_SECRET_KEY
+      - DB_URL=mongodb+srv://jamshid-abdukarimov:SC7iHOylR0YrCkp9@cluster0.nzknnbh.mongodb.net/kpi?retryWrites=true&w=majority
     # volumes:
     #   - ./backend/:/app
     # networks:
