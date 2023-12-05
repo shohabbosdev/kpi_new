@@ -32,7 +32,7 @@ const AccordionContentItem = ({
           <div className="flex gap-2" key={index}>
             <Link
               target="_blank"
-              to={`http://localhost:8080/${f}`}
+              to={`https://tsc.jbnuu.uz/${f}`}
               className="text-lg text-slate-700 overflow-hidden text-ellipsis"
             >
               {f}

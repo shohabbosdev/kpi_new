@@ -107,7 +107,7 @@ const EditForm = ({
                 <div className="flex gap-2" key={index}>
                   <Link
                     target="_blank"
-                    to={`http://localhost:8080/${f.path}`}
+                    to={`https://tsc.jbnuu.uz/${f.path}`}
                     className="text-lg text-gray-500 dark:text-gray-400"
                   >
                     {f.filename}
