@@ -73,33 +73,42 @@ export const setAssess = async (req, res) => {
   try {
     const { id } = req.params;
     const { sectorItem, chair, given_rate, comment } = req.body;
-    const usersCount = await UserSchema.countDocuments({
-      role: "teacher",
-      chair,
-    });
+    const [usersCount, work] = await Promise.all([
+      UserSchema.countDocuments({
+        role: "teacher",
+        chair,
+      }),
+      WorkSchema.findOne(
+        { _id: id },
+        {},
+        {
+          session,
+        }
+      ),
+    ]);
+
+    const lastGivenRate = work.given_rate;
+
+    work.comment = comment;
+    work.given_rate = given_rate;
+    work.rated = true;
 
     if (!usersCount) {
       throw new Error("Transaction failed in setting rate to work");
     }
 
-    const [work, statistic] = await Promise.all([
-      await WorkSchema.findOneAndUpdate(
-        { _id: id },
-        {
-          given_rate: given_rate,
-          rated: true,
-          comment,
-        },
-        {
-          new: true,
-          session,
-        }
-      ),
-      await StatisticsSchema.findOneAndUpdate(
+    const mustSetRate =
+      lastGivenRate === 0
+        ? given_rate / usersCount
+        : given_rate / usersCount - lastGivenRate / usersCount;
+
+    const [_, statistic] = await Promise.all([
+      work.save({ session }),
+      StatisticsSchema.findOneAndUpdate(
         { sectorItem, chair },
         {
           $inc: {
-            given_rate: given_rate / usersCount,
+            given_rate: mustSetRate,
           },
         },
         {
@@ -126,6 +135,7 @@ export const setAssess = async (req, res) => {
     console.log(error);
     res.status(500).json({
       msg: error.message || "Can't set rate to work",
+      error,
     });
   }
 };
