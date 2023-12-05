@@ -31,7 +31,7 @@ export const register = async (req, res) => {
 
     const user = await doc.save();
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
+    const token = jwt.sign({ id: user._id }, "KPI_JWT_SECRET_KEY", {
       expiresIn: "1d",
     });
     res.json({
@@ -71,7 +71,7 @@ export const login = async (req, res) => {
 
     const token = jwt.sign(
       { id: user._id, role: user.role },
-      process.env.JWT_SECRET_KEY,
+      "KPI_JWT_SECRET_KEY",
       {
         expiresIn: "1d",
       }
@@ -307,7 +307,7 @@ export const resetPassword = async (req, res) => {
     user.password = hashedPassword;
     await user.save();
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
+    const token = jwt.sign({ id: user._id }, "KPI_JWT_SECRET_KEY", {
       expiresIn: "1d",
     });
     res.json({

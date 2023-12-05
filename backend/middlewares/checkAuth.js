@@ -8,7 +8,7 @@ export default (req, res, next) => {
     });
   }
   try {
-    const decode = jwt.decode(token, process.env.JWT_SECRET_KEY);
+    const decode = jwt.decode(token, "KPI_JWT_SECRET_KEY");
     if (!decode || decode == "null") {
       return res.status(401).send({
         msg: "Unauthorized",
