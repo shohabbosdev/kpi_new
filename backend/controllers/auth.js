@@ -88,6 +88,7 @@ export const login = async (req, res) => {
     console.log(error);
     res.status(500).json({
       msg: "Server error",
+      error,
     });
   }
 };
