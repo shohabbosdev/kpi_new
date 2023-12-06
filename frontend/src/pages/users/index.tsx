@@ -9,6 +9,7 @@ import { mdiDelete, mdiPencil } from "@mdi/js";
 import { authDelete, authGet } from "../../lib/auth";
 import { ENDPOINTS } from "../../config/endpoints";
 import { mainGet } from "../../lib/main";
+import toast from "react-hot-toast";
 
 interface Params {
   limit: number;
@@ -200,11 +201,16 @@ const Users = () => {
                       <button
                         onClick={() => {
                           if (confirm("Rostdan o'chirmoqchimisiz")) {
-                            authDelete(user._id, ENDPOINTS.DELETE).then(
-                              (res) => {
-                                console.log(res);
-                              }
-                            );
+                            authDelete(user._id, ENDPOINTS.DELETE, {
+                              chair: user.chair?._id,
+                            })
+                              .then(() => {
+                                toast.success("User muvaffaqiyatli o'chirildi");
+                              })
+                              .catch((error) => {
+                                console.log(error);
+                                toast.error("User o'chirib bo'lmadi");
+                              });
                           }
                         }}
                       >

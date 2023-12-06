@@ -4,13 +4,27 @@ import jwt from "jsonwebtoken";
 import UserModel from "../models/User";
 import WorkSchema from "../models/Work";
 import DeadlineSchema from "../models/Deadline";
+import StatisticsSchema from "../models/Statistics";
 import mongoose from "mongoose";
 
 export const register = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
-    const { email, password } = req.body;
+    const { email, password, role, chair } = req.body;
+    const [sameEmail, UsersCount] = await Promise.all([
+      UserModel.findOne(
+        { email },
+        { email: 1 },
+        {
+          session,
+        }
+      ),
+      chair
+        ? UserModel.countDocuments({ chair, role: "teacher" }, { session })
+        : Promise.resolve(0),
+    ]);
 
-    const sameEmail = await UserModel.findOne({ email });
     if (sameEmail) {
       return res.status(400).json({ msg: "User already exists" });
     }
@@ -28,19 +42,38 @@ export const register = async (req, res) => {
       ...data,
       password: hashedPassword,
     });
+    const multiply = UsersCount === 0 ? 1 : UsersCount / (UsersCount + 1);
 
-    const user = await doc.save();
+    if (role === "teacher") {
+      await Promise.all([
+        doc.save({ session }),
+        StatisticsSchema.updateMany(
+          { chair },
+          {
+            $mul: {
+              given_rate: multiply,
+            },
+          },
+          { session }
+        ),
+      ]);
+    } else {
+      await doc.save();
+    }
 
-    const token = jwt.sign({ id: user._id }, "KPI_JWT_SECRET_KEY", {
-      expiresIn: "1d",
-    });
+    await session.commitTransaction();
+    session.endSession();
+
     res.json({
-      token,
+      success: true,
     });
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.log(error);
     res.status(500).json({
       msg: "Server error",
+      error,
     });
   }
 };
@@ -115,114 +148,6 @@ export const getMe = async (req, res) => {
     });
   }
 };
-
-// export const update = async (req, res) => {
-//   const session = await mongoose.startSession();
-//   session.startTransaction();
-
-//   try {
-//     // const user = await UserModel.findOneAndUpdate(
-//     //   { _id: req.userId },
-//     //   req.body,
-//     //   {
-//     //     new: true,
-//     //   }
-//     // );
-//     const keys = Object.keys(req.body);
-
-//     const user = await UserModel.findOne({ _id: req.userId });
-//     if (!user) {
-//       return res.status(404).json({
-//         msg: "User not found",
-//       });
-//     }
-//     console.log(user.chair.toString(), req.body.chair);
-//     if (user.chair.toString() !== req.body.chair) {
-//       console.log(123);
-//       const works = await WorksModel.find(
-//         { user: user._id, rated: true },
-//         {
-//           chair: 0,
-//           faculty: 0,
-//           files: 0,
-//           rated: 0,
-//           sector: 0,
-//           self_rate: 0,
-//           text: 0,
-//           user: 0,
-//           __v: 0,
-//           _id: 0,
-//         }
-//       );
-//       // const sum = works.reduce((acc, cur) => {
-//       //   return acc + cur.given_rate;
-//       // }, 0);
-//       // const prevUsersCount = await UserModel.countDocuments({
-//       //   chair: user.chair,
-//       // });
-//       // const nextUsersCount = await UserModel.countDocuments({
-//       //   chair: req.body.chair,
-//       // });
-//       works.forEach(async (w) => {
-//         const stat = await StatsModel.findOneAndUpdate(
-//           { chair: user.chair, sectorItem: w.sector_item },
-//           {
-//             $inc: {
-//               given_rate: -w.given_rate,
-//             },
-//           },
-//           {
-//             new: true,
-//           }
-//         );
-
-//         const newStat = await StatsModel.findOneAndUpdate()
-
-//         await stat.save()
-//       });
-//       await StatsModel.updateMany(
-//         { chair: req.body.chair },
-//         {
-//           given_rate: 0,
-//         },
-//         {
-//           session,
-//         }
-//       );
-//       // await StatsModel.updateMany(
-//       //   { chair: user.chair },
-//       //   {
-//       //     $mul: {
-//       //       given_rate:
-//       //         prevUsersCount - 1 <= 0 ? 0 : prevUsersCount / prevUsersCount - 1,
-//       //     },
-//       //   },
-//       //   {
-//       //     session,
-//       //   }
-//       // );
-//     }
-
-//     for (let i = 0; i < keys.length; i++) {
-//       const key = keys[i];
-//       user[key] = req.body[key];
-//     }
-
-//     await user.save();
-//     await session.commitTransaction();
-//     session.endSession;
-
-//     const { password, ...userData } = user._doc;
-//     return res.status(200).json(userData);
-//   } catch (error) {
-//     await session.abortTransaction();
-//     session.endSession();
-//     console.log(error);
-//     res.status(500).json({
-//       msg: "Server error",
-//     });
-//   }
-// };
 
 export const update = async (req, res) => {
   try {
@@ -480,12 +405,21 @@ export const getUser = async (req, res) => {
 
 export const deleteUser = async (req, res) => {
   const { id } = req.params;
+  const { chair } = req.query;
   const token = "cyWxCJU2bcX-WzP-vbyqPijYSiIjrEgE";
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
+    const [userExists, usersCount] = await Promise.all([
+      UserModel.findOne({ _id: id, role: "teacher" }, { _id: 1, chair: 1 }),
+      UserModel.countDocuments({ chair, role: "teacher" }),
+    ]);
+    if (!userExists) {
+      return res.status(404).json({ msg: "User not found" });
+    }
     if (req.role === "personnel") {
-      const userExists = await UserModel.findOne({ _id: id, role: "teacher" });
-      if (!userExists) {
-        return res.status(404).json({ msg: "User not found" });
+      if (!usersCount) {
+        return res.status(404).json({ msg: "Teachers not found" });
       }
       const response = await fetchData(
         `https://student.jbnuu.uz/rest/v1/data/employee-list?page=1&limit=10&type=teacher&search=${userExists.email}`,
@@ -497,16 +431,36 @@ export const deleteUser = async (req, res) => {
           .status(400)
           .json({ msg: "The user has not yet been deleted from hemis" });
       }
-
-      await userExists.delete();
+      const multiply = usersCount / (usersCount - 1);
+      await Promise.all([
+        userExists.delete({ session }),
+        StatisticsSchema.updateMany(
+          { chair },
+          {
+            $mul: {
+              given_rate: multiply,
+            },
+          },
+          { session }
+        ),
+      ]);
     } else {
-      const user = await UserModel.findOneAndDelete({ _id: id });
-      if (!user) {
-        return res.status(404).json({
-          msg: "User not found",
-        });
-      }
+      const multiply = usersCount / (usersCount - 1);
+      await Promise.all([
+        userExists.delete({ session }),
+        StatisticsSchema.updateMany(
+          { chair },
+          {
+            $mul: {
+              given_rate: multiply,
+            },
+          },
+          { session }
+        ),
+      ]);
     }
+    await session.commitTransaction();
+    session.endSession();
     res.status(200).json({
       msg: "User deleted",
     });

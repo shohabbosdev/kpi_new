@@ -330,11 +330,14 @@ const Teachers = () => {
                 <button
                   onClick={() => {
                     if (confirm("Rostdan o'chirmoqchimisiz")) {
-                      authDelete(data._id, ENDPOINTS.DELETE)
+                      authDelete(data._id, ENDPOINTS.DELETE, {
+                        chair: data.chair,
+                      })
                         .then(() => {
                           toast.success(
                             "Foydalanuvchi muvaffaqiyatli o'chirildi"
                           );
+                          setUsers(users.filter((u) => u._id !== data._id));
                         })
                         .catch((error) => {
                           toast.error(
