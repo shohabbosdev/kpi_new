@@ -43,8 +43,9 @@ const Works = () => {
   }
 
   let end_date = new Date(deadline.end_date).getTime();
+  let start_date = new Date(deadline.start_date).getTime();
   let now = new Date().getTime();
-  const deadlineOver = now > end_date + 86400000;
+  const deadlineOver = now > end_date + 86400000 || now < start_date;
 
   return (
     <>
