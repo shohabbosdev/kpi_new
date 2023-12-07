@@ -608,10 +608,16 @@ export const writeTeachersToDB = async (req, res) => {
 };
 
 export const writeTeacherToDB = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   const { employee_id_number } = req.body;
   const token = "cyWxCJU2bcX-WzP-vbyqPijYSiIjrEgE";
   try {
-    const sameEmail = await UserModel.findOne({ email: employee_id_number });
+    const sameEmail = await UserModel.findOne(
+      { email: employee_id_number },
+      {},
+      { session }
+    );
     if (sameEmail) {
       return res.status(400).json({ msg: "User already exists" });
     }
@@ -657,9 +663,35 @@ export const writeTeacherToDB = async (req, res) => {
       }
     }
 
-    const user = await UserModel.create(Object.values(uniqueTeachers));
+    const chair = chairs[response.items[0].department.code].chair;
+
+    const usersCount = await UserModel.countDocuments(
+      {
+        chair,
+        role: "teacher",
+      },
+      { session }
+    );
+    const multiply = usersCount === 0 ? 1 : usersCount / (usersCount + 1);
+    const [user, statistics] = await Promise.all([
+      UserModel.create(Object.values(uniqueTeachers), { session }),
+      StatisticsSchema.updateMany(
+        { chair },
+        {
+          $mul: {
+            given_rate: multiply,
+          },
+        },
+        { session }
+      ),
+    ]);
+
+    await session.commitTransaction();
+    session.endSession();
     return res.status(200).json(user);
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.error("Error saving data:", error);
     return res.status(500).send("An error occurred while saving data.");
   }
