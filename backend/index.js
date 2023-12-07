@@ -21,7 +21,13 @@ import excelRouter from "./router/excel";
 dotenv.config();
 const app = express();
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: "*",
+    credentials: true,
+    optionsSuccessStatus: 200,
+  })
+);
 app.use("/uploads", express.static("uploads"));
 connectDB();
 const PORT = process.env.PORT || 3000;
