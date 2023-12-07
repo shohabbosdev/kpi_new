@@ -65,7 +65,7 @@ const Users = () => {
       ...prev,
       page: 1,
     }));
-    const res = await mainGet<{ users: User[]; total: number }, {}>(
+    const res = await authGet<{ users: User[]; total: number }, {}>(
       ENDPOINTS.USERS,
       { ...params, page: 1 }
     );
