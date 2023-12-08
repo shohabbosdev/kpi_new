@@ -1,5 +1,7 @@
 import AccordionContentItem from "../../components/accordion/AccordionContentItem";
 import useStore from "../../store";
+import deadlineOver from "../../utils/deadlineOver";
+import setProgressColor from "../../utils/setProgressColor";
 
 interface Props {
   sector_id: string;
@@ -10,9 +12,14 @@ const AccordionContent = ({ sector_id, works }: Props) => {
   const {
     sectorItems: { data: sectorItems },
     deadlineForTeacher: {
-      data: { passing_rate },
+      data: { passing_rate, end_date, start_date },
     },
   } = useStore();
+
+  const deadlineOvered = deadlineOver({
+    start_date,
+    end_date,
+  });
 
   const filteredWorks = works.filter(
     (work) => (work.sector as any as string) == sector_id
@@ -56,11 +63,12 @@ const AccordionContent = ({ sector_id, works }: Props) => {
           return (
             <AccordionContentItem
               key={work._id}
-              type={
-                (work.given_rate / (maxRate || 1)) * 100 >= passing_rate
-                  ? "success"
-                  : "danger"
-              }
+              type={setProgressColor(
+                (work[deadlineOvered ? "given_rate" : "self_rate"] /
+                  (maxRate || 1)) *
+                  100,
+                passing_rate
+              )}
               work={work}
               maxRate={maxRate || 1}
               sectorItemName={

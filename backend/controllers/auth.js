@@ -288,6 +288,15 @@ export const getUsersWorks = async (req, res) => {
 
   const { page, email, fullName, ...nparams } = params;
   try {
+    const deadline = await DeadlineSchema.findOne({
+      for: "teacher",
+    });
+
+    let start_date = new Date(deadline.start_date).getTime();
+    let end_date = new Date(deadline.end_date).getTime();
+    let now = new Date().getTime();
+    const deadlineOver = now > end_date + 86400000 || now < start_date;
+
     const [total, result] = await Promise.all([
       UserModel.countDocuments({
         $and: [
@@ -337,7 +346,7 @@ export const getUsersWorks = async (req, res) => {
             faculty: 1,
             state: 1,
             rate: {
-              $sum: "$works.given_rate",
+              $sum: deadlineOver ? "$works.given_rate" : "$works.self_rate",
             },
           },
         },

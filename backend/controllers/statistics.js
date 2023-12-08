@@ -68,6 +68,18 @@ export const getStatistics = async (req, res) => {
   }
 };
 
+export const resetStats = async (req, res) => {
+  try {
+    await StatisticsSchema.updateMany({}, { $set: { given_rate: 0 } });
+
+    res.json({ success: true });
+  } catch (error) {
+    res.status(500).json({
+      msg: "Server error",
+    });
+  }
+};
+
 export const setAssess = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
@@ -141,14 +153,69 @@ export const setAssess = async (req, res) => {
   }
 };
 
-export const resetStats = async (req, res) => {
+export const updateStatsByWorks = async (req, res) => {
+  // const session = await mongoose.startSession();
+  // session.startTransaction();
   try {
-    await StatisticsSchema.updateMany({}, { $set: { given_rate: 0 } });
+    const [stats, works, teachers] = await Promise.all([
+      StatisticsSchema.find({}, {}),
+      WorkSchema.find({}, { chair: 1, self_rate: 1, sector_item: 1 }),
+      UserSchema.find({ role: "teacher" }, { chair: 1 }),
+    ]);
 
-    res.json({ success: true });
+    const chairsCount = {};
+
+    for (let i = 0; i < teachers.length; i++) {
+      const { chair } = teachers[i];
+      if (chairsCount[chair]) {
+        chairsCount[chair] += 1;
+      } else {
+        chairsCount[chair] = 1;
+      }
+    }
+
+    const worksRates = {};
+
+    for (let i = 0; i < works.length; i++) {
+      const { chair, self_rate, sector_item } = works[i];
+      if (`${chair}_${sector_item}` in worksRates) {
+        worksRates[`${chair}_${sector_item}`] += self_rate;
+      } else {
+        worksRates[`${chair}_${sector_item}`] = self_rate;
+      }
+    }
+
+    (async () => {
+      for (let i = 0; i < Object.keys(worksRates).length; i++) {
+        const key = Object.keys(worksRates)[i];
+        const [chair, sectorItem] = key.split("_");
+        const usersCount = chairsCount[chair];
+        const rate = worksRates[key] / usersCount;
+        await StatisticsSchema.findOneAndUpdate(
+          { sectorItem, chair },
+          {
+            $set: {
+              self_rate: rate,
+            },
+          },
+          {
+            new: true,
+          }
+        );
+      }
+    })();
+
+    // await session.commitTransaction();
+    // session.endSession();
+
+    res.json({ msg: "OK" });
   } catch (error) {
+    // await session.abortTransaction();
+    // session.endSession();
+    console.log(error);
     res.status(500).json({
-      msg: "Server error",
+      msg: error.message || "Can't set rate to work",
+      error,
     });
   }
 };

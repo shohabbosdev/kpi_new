@@ -11,6 +11,7 @@ import { sum } from "../utils/sum";
 import useFetch from "../hooks/useFetch";
 import { ENDPOINTS } from "../config/endpoints";
 import { mainGet } from "../lib/main";
+import deadlineOver from "../utils/deadlineOver";
 
 const Dashboard = () => {
   const needs = {
@@ -30,9 +31,16 @@ const Dashboard = () => {
   if (works.loading || sectorItems.loading || sectors.loading) {
     return <Loader main />;
   }
+  const deadlineOvered = deadlineOver({
+    start_date: deadline.data.start_date,
+    end_date: deadline.data.end_date,
+  });
 
   const perCent = (works.data.length / sectorItems.data.length) * 100;
-  const accPoints = sum(works.data, "given_rate");
+  const accPoints = sum(
+    works.data,
+    deadlineOvered ? "given_rate" : "self_rate"
+  );
   const completed = accPoints > deadline.data.passing_rate;
 
   return works.error ? (

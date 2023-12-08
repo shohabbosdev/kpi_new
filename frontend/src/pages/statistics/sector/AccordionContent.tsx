@@ -1,5 +1,7 @@
 import useStore from "../../../store";
 import calcSectorsRate from "../../../utils/calcSectorsRate";
+import deadlineOver from "../../../utils/deadlineOver";
+import setProgressColor from "../../../utils/setProgressColor";
 import { sum } from "../../../utils/sum";
 import SectorAccordionContentItem from "./AccordionContentItem";
 
@@ -16,7 +18,10 @@ const SectorAccordionContent = ({ sector_id, statItems }: Props) => {
     faculties: { data: faculties },
     user,
   } = useStore();
-
+  const deadlineOvered = deadlineOver({
+    start_date: data.start_date,
+    end_date: data.end_date,
+  });
   return (
     <div className="accordion-content col-span-full flex flex-col">
       <div className="grid grid-cols-5 gap-3 px-3 pt-3 mb-2">
@@ -38,12 +43,12 @@ const SectorAccordionContent = ({ sector_id, statItems }: Props) => {
             user.role === "chair_manager"
               ? sum(
                   statItems.filter((stat) => stat.sectorItem === item._id),
-                  "given_rate"
+                  deadlineOvered ? "given_rate" : "self_rate"
                 )
               : user.role === "faculty_manager"
               ? sum(
                   statItems.filter((stat) => stat.sectorItem === item._id),
-                  "given_rate"
+                  deadlineOvered ? "given_rate" : "self_rate"
                 ) /
                 chairs.filter(
                   (c) =>
@@ -54,17 +59,17 @@ const SectorAccordionContent = ({ sector_id, statItems }: Props) => {
               : calcSectorsRate(
                   faculties,
                   chairs,
-                  statItems.filter((stat) => stat.sectorItem === item._id)
+                  statItems.filter((stat) => stat.sectorItem === item._id),
+                  deadlineOvered
                 );
 
           return (
             <SectorAccordionContentItem
               key={item._id}
-              type={
-                (given_rate / maxRate) * 100 >= data.passing_rate
-                  ? "success"
-                  : "danger"
-              }
+              type={setProgressColor(
+                (given_rate / maxRate) * 100,
+                data.passing_rate
+              )}
               given_rate={Number(given_rate.toFixed(2))}
               maxRate={maxRate}
               name={item.name}

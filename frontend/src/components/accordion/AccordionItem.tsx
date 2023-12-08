@@ -2,6 +2,8 @@ import { mdiChevronDown } from "@mdi/js";
 import Icon from "../Icon";
 import AccordionContent from "./AccordionContent";
 import { sum } from "../../utils/sum";
+import setProgressColor from "../../utils/setProgressColor";
+import deadlineOver from "../../utils/deadlineOver";
 const AccordionItem = ({
   sector,
   works,
@@ -11,9 +13,13 @@ const AccordionItem = ({
   sector: Sector;
   works: Works[];
 }) => {
+  const deadlineOvered = deadlineOver({
+    start_date: deadline.start_date,
+    end_date: deadline.end_date,
+  });
   const currentRate = sum(
     works.filter((work) => work.sector._id === sector._id),
-    "given_rate"
+    deadlineOvered ? "given_rate" : "self_rate"
   );
   return (
     <>
@@ -28,11 +34,10 @@ const AccordionItem = ({
           </span>
         </div>
         <progress
-          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${
-            currentRate / sector.rate > (deadline?.passing_rate / 100 || 0.3)
-              ? "success"
-              : "danger"
-          } col-span-1`}
+          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${setProgressColor(
+            currentRate / sector.rate,
+            deadline?.passing_rate / 100 || 1
+          )} col-span-1`}
           max={sector.rate}
           value={currentRate}
         ></progress>

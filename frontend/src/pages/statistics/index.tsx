@@ -14,6 +14,7 @@ import calcSectorsRate from "../../utils/calcSectorsRate";
 import { sum } from "../../utils/sum";
 import { mainGet } from "../../lib/main";
 import { ENDPOINTS } from "../../config/endpoints";
+import deadlineOver from "../../utils/deadlineOver";
 
 const Statistics = () => {
   const needs = {
@@ -58,13 +59,18 @@ const Statistics = () => {
     },
   } = store;
 
+  const deadlineOvered = deadlineOver({
+    start_date: deadline.start_date,
+    end_date: deadline.end_date,
+  });
+
   const currentRate =
     user.role === "chair_manager"
-      ? sum(statItems, "given_rate")
+      ? sum(statItems, deadlineOvered ? "given_rate" : "self_rate")
       : user.role === "faculty_manager"
-      ? sum(statItems, "given_rate") /
+      ? sum(statItems, deadlineOvered ? "given_rate" : "self_rate") /
         chairs.filter((c) => c.faculty._id === statItems[0]?.faculty).length
-      : calcSectorsRate(faculties, chairs, statItems);
+      : calcSectorsRate(faculties, chairs, statItems, deadlineOvered);
 
   if (
     sectorsLoading ||

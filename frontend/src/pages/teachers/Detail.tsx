@@ -16,6 +16,7 @@ import Accordion from "./Accordion";
 import { sum } from "../../utils/sum";
 import { mainGet } from "../../lib/main";
 import { ENDPOINTS } from "../../config/endpoints";
+import deadlineOver from "../../utils/deadlineOver";
 
 const Detail = () => {
   const { id } = useParams();
@@ -60,9 +61,12 @@ const Detail = () => {
   if (loading || sectorItems.loading) {
     return <Loader main />;
   }
-
+  const deadlineOvered = deadlineOver({
+    start_date: deadline.data.start_date,
+    end_date: deadline.data.end_date,
+  });
   const perCent = (works.length / sectorItems.data.length) * 100;
-  const accPoints = sum(works, "given_rate");
+  const accPoints = sum(works, deadlineOvered ? "given_rate" : "self_rate");
   const completed = accPoints > deadline.data.passing_rate;
 
   return error ? (

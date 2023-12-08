@@ -27,15 +27,15 @@ const AccordionContentItem = ({
       <div className="col-span-3">
         <p className="overflow-hidden text-ellipsis">{work.text}</p>
       </div>
-      <div className="col-span-2">
+      <div className="col-span-2 ">
         {work.files.map((f, index) => (
-          <div className="flex gap-2" key={index}>
+          <div className="flex gap-2 mb-2" key={index}>
             <Link
               target="_blank"
               to={`https://tsc.jbnuu.uz/${f}`}
-              className="text-lg text-slate-700 overflow-hidden text-ellipsis"
+              className="text-lg text-slate-700 overflow-hidden whitespace-nowrap text-ellipsis"
             >
-              {f}
+              {f.split("uploads/")[1]}
             </Link>
           </div>
         ))}

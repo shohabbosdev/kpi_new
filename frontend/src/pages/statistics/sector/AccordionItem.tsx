@@ -4,6 +4,9 @@ import useStore from "../../../store";
 import SectorAccordionContent from "./AccordionContent";
 import calcSectorsRate from "../../../utils/calcSectorsRate";
 import { sum } from "../../../utils/sum";
+import deadlineOver from "../../../utils/deadlineOver";
+import setProgressColor from "../../../utils/setProgressColor";
+
 const AccordionItem = ({
   sector,
   stats,
@@ -15,20 +18,21 @@ const AccordionItem = ({
     chairs: { data: chairs },
     faculties: { data: faculties },
     deadlineForTeacher: {
-      data: { passing_rate },
+      data: { passing_rate, start_date, end_date },
     },
     user,
   } = useStore();
   const filteredSectorItems = stats.filter((s) => s.sector === sector._id);
+  const deadlineOvered = deadlineOver({ start_date, end_date });
 
   const currentRate =
     user.role === "chair_manager"
-      ? sum(filteredSectorItems, "given_rate")
+      ? sum(filteredSectorItems, deadlineOvered ? "given_rate" : "self_rate")
       : user.role === "faculty_manager"
-      ? sum(filteredSectorItems, "given_rate") /
+      ? sum(filteredSectorItems, deadlineOvered ? "given_rate" : "self_rate") /
         chairs.filter((c) => c.faculty._id === filteredSectorItems[0]?.faculty)
           .length
-      : calcSectorsRate(faculties, chairs, filteredSectorItems);
+      : calcSectorsRate(faculties, chairs, filteredSectorItems, deadlineOvered);
 
   return (
     <>
@@ -43,11 +47,10 @@ const AccordionItem = ({
           </span>
         </div>
         <progress
-          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${
-            currentRate / sector.rate > (passing_rate / 100 || 0.3)
-              ? "success"
-              : "danger"
-          } col-span-1`}
+          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${setProgressColor(
+            currentRate / sector.rate,
+            passing_rate / 100 || 1
+          )} col-span-1`}
           max={sector.rate}
           value={currentRate}
         ></progress>

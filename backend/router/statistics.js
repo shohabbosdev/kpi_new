@@ -4,6 +4,7 @@ import {
   resetStats,
   setAssess,
   setStatistics,
+  updateStatsByWorks,
 } from "../controllers/statistics";
 import checkAuth from "../middlewares/checkAuth";
 import checkPermission from "../middlewares/checkPermission";
@@ -20,6 +21,12 @@ router.patch(
   setAssess
 );
 router.post("/", checkAuth, checkPermission(["admin"]), setStatistics);
+router.post(
+  "/update",
+  checkAuth,
+  checkPermission(["admin"]),
+  updateStatsByWorks
+);
 router.post("/reset", checkAuth, checkPermission(["admin"]), resetStats);
 
 export default router;

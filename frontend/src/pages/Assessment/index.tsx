@@ -6,6 +6,7 @@ import Loader from "../../components/Loader";
 import useFetch from "../../hooks/useFetch";
 import { mainGet } from "../../lib/main";
 import { ENDPOINTS } from "../../config/endpoints";
+import deadlineOver from "../../utils/deadlineOver";
 
 const fetchData = async <T,>(
   params: T,
@@ -139,15 +140,15 @@ const Assessment = () => {
     return <p>{error || sectorsError}</p>;
   }
 
-  let end_date = new Date(deadline.end_date).getTime();
-  let start_date = new Date(deadline.start_date).getTime();
-  let now = new Date().getTime();
-  const deadlineOver = now > end_date + 86400000 || now < start_date;
+  const deadlineOvered = deadlineOver({
+    start_date: deadline.start_date,
+    end_date: deadline.end_date,
+  });
 
   return (
     <>
       <NotAssessed
-        deadlineOver={deadlineOver}
+        deadlineOver={deadlineOvered}
         params={notAssessedParams}
         sectors={sectors}
         setParams={setNotAssessedParams}
@@ -155,7 +156,7 @@ const Assessment = () => {
         total={total.notAssessed}
       />
       <Assessed
-        deadlineOver={deadlineOver}
+        deadlineOver={deadlineOvered}
         params={assessedParams}
         sectors={sectors}
         setParams={setAssessedParams}

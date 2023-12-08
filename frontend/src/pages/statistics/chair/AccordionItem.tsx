@@ -3,6 +3,8 @@ import Icon from "../../../components/Icon";
 import { sum } from "../../../utils/sum";
 import useStore from "../../../store";
 import SectorAccordionContent from "./AccordionContent";
+import deadlineOver from "../../../utils/deadlineOver";
+import setProgressColor from "../../../utils/setProgressColor";
 const AccordionItem = ({
   chair,
   stats,
@@ -12,12 +14,17 @@ const AccordionItem = ({
 }) => {
   const {
     deadlineForTeacher: {
-      data: { passing_rate },
+      data: { passing_rate, start_date, end_date },
     },
   } = useStore();
+  const deadlineOvered = deadlineOver({ start_date, end_date });
 
   const filteredChairs = stats.filter((stat) => stat.chair === chair._id);
-  const currentRate = sum(filteredChairs, "given_rate", 0).toFixed(2);
+  const currentRate = sum(
+    filteredChairs,
+    deadlineOvered ? "given_rate" : "self_rate",
+    0
+  ).toFixed(2);
   return (
     <>
       <input type="checkbox" className="accordion-checkbox" id={chair._id} />
@@ -31,11 +38,10 @@ const AccordionItem = ({
           </span>
         </div>
         <progress
-          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${
-            (currentRate as any as number) > (passing_rate || 30)
-              ? "success"
-              : "danger"
-          } col-span-1`}
+          className={`w-4/5 self-center rounded-full overflow-hidden h-3 ${setProgressColor(
+            currentRate as any as number,
+            passing_rate || 100
+          )} col-span-1`}
           max={100}
           value={currentRate}
         ></progress>

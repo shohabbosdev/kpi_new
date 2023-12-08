@@ -65,4 +65,5 @@ interface Statistics {
   sectorItem: string;
   sector: string;
   faculty: string;
+  self_rate: number;
 }

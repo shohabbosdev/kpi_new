@@ -1,4 +1,6 @@
 import useStore from "../../../store";
+import deadlineOver from "../../../utils/deadlineOver";
+import setProgressColor from "../../../utils/setProgressColor";
 import { sum } from "../../../utils/sum";
 import FacultyAccordionContentItem from "./AccordionContentItem";
 
@@ -14,7 +16,10 @@ const FacultyAccordionContent = ({ statItems, faculty }: Props) => {
     deadlineForTeacher: { data },
     user,
   } = useStore();
-
+  const deadlineOvered = deadlineOver({
+    start_date: data.start_date,
+    end_date: data.end_date,
+  });
   return (
     <div className="accordion-content col-span-full flex flex-col">
       <div className="grid grid-cols-5 gap-3 px-3 pt-3 mb-2">
@@ -39,18 +44,17 @@ const FacultyAccordionContent = ({ statItems, faculty }: Props) => {
         const given_rate =
           sum(
             statItems.filter((stat) => stat.sector === item._id),
-            "given_rate",
+            deadlineOvered ? "given_rate" : "self_rate",
             0
           ) / chairsNumber;
 
         return (
           <FacultyAccordionContentItem
             key={item._id}
-            type={
-              (given_rate / maxRate) * 100 >= data.passing_rate
-                ? "success"
-                : "danger"
-            }
+            type={setProgressColor(
+              (given_rate / maxRate) * 100,
+              data.passing_rate
+            )}
             given_rate={parseFloat(given_rate.toFixed(2))}
             maxRate={maxRate}
             name={item.name}
