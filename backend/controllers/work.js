@@ -1,22 +1,69 @@
 import WorkSchema from "../models/Work";
+import UserSchema from "../models/User";
+import StatisticsSchema from "../models/Statistics";
+import mongoose from "mongoose";
 
 export const createWork = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
-    const { sector_item } = req.body;
-    const workExists = await WorkSchema.exists({
-      user: req.userId,
-      sector_item,
-    });
+    const { sector_item, chair, self_rate } = req.body;
+    const [usersCount, workExists] = await Promise.all([
+      UserSchema.countDocuments(
+        {
+          role: "teacher",
+          chair,
+        },
+        { session }
+      ),
+      WorkSchema.exists(
+        {
+          user: req.userId,
+          sector_item,
+        },
+        {},
+        { session }
+      ),
+    ]);
+
+    if (!usersCount) {
+      throw new Error("Transaction failed in setting rate to work");
+    }
+
     if (workExists) {
       return res.status(400).json({ msg: "Work already exists!" });
     }
     const doc = new WorkSchema({ ...req.body, user: req.userId });
-    await doc.save();
 
+    const rate = self_rate / usersCount;
+    const [_, statistic] = await Promise.all([
+      doc.save({ session }),
+      StatisticsSchema.findOneAndUpdate(
+        { sectorItem: sector_item, chair },
+        {
+          $inc: {
+            self_rate: rate,
+          },
+        },
+        {
+          new: true,
+          session,
+        }
+      ),
+    ]);
     await doc.populate(["sector", "sector_item", "user"]);
+
+    if (!statistic) {
+      throw new Error("Transaction failed in setting rate to work");
+    }
+
+    await session.commitTransaction();
+    session.endSession();
 
     return res.json(doc);
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.log(error);
     res.status(500).json({
       msg: "Can't create work",
@@ -102,22 +149,65 @@ export const deleteWork = async (req, res) => {
 };
 
 export const updateWork = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
     const { id } = req.params;
-    const work = await WorkSchema.findOneAndUpdate({ _id: id }, req.body, {
-      new: true,
-    });
+    const { self_rate, text, files, chair } = req.body;
+    const [work, usersCount] = await Promise.all([
+      WorkSchema.findOne({ _id: id }, {}, { session }),
+      UserSchema.countDocuments({ chair, role: "teacher" }),
+    ]);
+
     if (!work) {
-      return res.status(404).json({
+      throw new Error({
         msg: "Work not found",
       });
     }
 
-    return res.json(work);
+    if (!usersCount) {
+      throw new Error({
+        msg: "Teachers not found",
+      });
+    }
+
+    const lastRate = work.self_rate;
+
+    const rate =
+      lastRate === 0
+        ? self_rate / usersCount
+        : self_rate / usersCount - lastRate / usersCount;
+
+    work.self_rate = self_rate;
+    work.text = text;
+    work.files = files;
+
+    const [newWork] = await Promise.all([
+      work.save({ session }),
+      StatisticsSchema.findOneAndUpdate(
+        { sectorItem: work.sector_item, chair },
+        {
+          $inc: {
+            self_rate: rate,
+          },
+        },
+        {
+          new: true,
+          session,
+        }
+      ),
+    ]);
+
+    await session.commitTransaction();
+    session.endSession();
+    return res.json(newWork);
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.log(error);
     res.status(500).json({
       msg: "Can't update work",
+      error,
     });
   }
 };
