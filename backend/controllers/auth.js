@@ -106,7 +106,7 @@ export const login = async (req, res) => {
       { id: user._id, role: user.role },
       "KPI_JWT_SECRET_KEY",
       {
-        expiresIn: "1d",
+        expiresIn: "1h",
       }
     );
 
@@ -233,7 +233,7 @@ export const resetPassword = async (req, res) => {
     await user.save();
 
     const token = jwt.sign({ id: user._id }, "KPI_JWT_SECRET_KEY", {
-      expiresIn: "1d",
+      expiresIn: "1h",
     });
     res.json({
       success: true,

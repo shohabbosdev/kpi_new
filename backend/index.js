@@ -56,6 +56,6 @@ app.get("/", (req, res) => {
   res.send("Server running...");
 });
 
-app.listen(process.env.PORT || 3000, () => {
+app.listen(PORT || 3000, () => {
   console.log(`server run at PORT ${PORT}`);
 });

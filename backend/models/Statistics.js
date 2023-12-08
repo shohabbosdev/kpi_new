@@ -21,6 +21,10 @@ const Statistics = new mongoose.Schema({
     type: Number,
     default: 0,
   },
+  self_rate: {
+    type: Number,
+    default: 0,
+  },
 });
 
 export default mongoose.model("Statistics", Statistics);

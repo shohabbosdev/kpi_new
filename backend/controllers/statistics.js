@@ -20,10 +20,11 @@ export const setStatistics = async (req, res) => {
             sectorItem: sectorItems[j]._id,
             sector: sectorItems[j].sector,
             given_rate: 0,
+            self_rate: 0,
           });
         }
       }
-      await StatisticsSchema.insertMany(statistics);
+      // await StatisticsSchema.insertMany(statistics);
       return res.json({
         success: true,
       });
