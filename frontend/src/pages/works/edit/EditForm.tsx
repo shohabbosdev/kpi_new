@@ -81,7 +81,7 @@ const EditForm = ({
       setButtonLoading(true);
       const res = await mainUpdate<Works, typeof data, {}>(
         `${ENDPOINTS.WORKS}/${id}`,
-        data
+        { ...data, chair: work.chair }
       );
       setData(
         "works",
