@@ -1,4 +1,3 @@
-
 FROM node:18-alpine
 
 RUN mkdir app
@@ -17,4 +16,11 @@ RUN npm i node-telegram-bot-api
 
 ENV HOST=0.0.0.0
 
-CMD ["npm", "run", "start"]
+# PM2 o'rnatish
+RUN npm install pm2 -g
+
+# PM2 konfiguratsiya faylini nusxa olish
+COPY ecosystem.config.js .
+
+# Node.js buyruqini PM2 bilan almashtirish
+CMD ["pm2-runtime", "start", "ecosystem.config.js", "--watch"]
