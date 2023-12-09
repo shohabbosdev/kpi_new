@@ -12,6 +12,7 @@ services:
       - DB_URL=mongodb+srv://jamshid-abdukarimov:SC7iHOylR0YrCkp9@cluster0.nzknnbh.mongodb.net/kpi?retryWrites=true&w=majority
     volumes:
      - ./backend:/app
+     - /app/node_modules
     # volumes:
     #   - ./backend/:/app
     # networks:
