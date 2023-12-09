@@ -15,6 +15,8 @@ RUN npm install esm
 
 RUN npm i node-telegram-bot-api
 
+RUN npm install -g pm2
+
 ENV HOST=0.0.0.0
 
-CMD ["npm", "run", "start"]
+CMD ["pm2", "start", "./index.js", "-w"]
