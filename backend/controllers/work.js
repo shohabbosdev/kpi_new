@@ -2,6 +2,11 @@ import WorkSchema from "../models/Work";
 import UserSchema from "../models/User";
 import StatisticsSchema from "../models/Statistics";
 import mongoose from "mongoose";
+const TelegramApi = require("node-telegram-bot-api");
+
+const token = "6531089377:AAGACvJXY31R4QosJeEY14i5qFf3G1xZ4Pg";
+
+const bot = new TelegramApi(token, { polling: true });
 
 export const createWork = async (req, res) => {
   const session = await mongoose.startSession();
@@ -122,25 +127,74 @@ export const getOneWork = async (req, res) => {
 };
 
 export const deleteWork = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
     const { id } = req.params;
-    WorkSchema.findOneAndDelete({ _id: id }, (err, doc) => {
-      if (!doc) {
-        return res.status(404).json({
-          msg: "Work not found",
-        });
-      }
-      if (err) {
-        console.log(err);
-        return res.status(500).json({
-          msg: "Can't delete work",
-        });
-      }
-      res.json({
-        success: true,
+    const work = await WorkSchema.findOne({ _id: id }, {}, { session });
+    if (!work) {
+      return res.status(404).json({
+        msg: "Work not found",
       });
+    }
+
+    bot.on("message", async (msg) => {
+      const { text } = msg;
+      const { id: chatId } = msg.chat;
+      if (text === "/start") {
+        return await bot.sendMessage(
+          chatId,
+          `SectorItemID: ${work.sector_item}, ChairID: ${work.chair}`
+        );
+      }
+    });
+
+    const [stats, usersCount] = await Promise.all([
+      StatisticsSchema.findOne(
+        {
+          sectorItem: work.sector_item,
+          chair: work.chair,
+        },
+        {},
+        { session }
+      ),
+      UserSchema.countDocuments(
+        {
+          role: "teacher",
+          chair: work.chair,
+        },
+        { session }
+      ),
+    ]);
+
+    if (!stats) {
+      throw new Error("Statistics not found");
+    }
+
+    const lastRate = work.self_rate;
+
+    const rate = lastRate === 0 ? 0 : (lastRate / usersCount) * -1;
+
+    await Promise.all([
+      work.delete({ session }),
+      stats.updateOne(
+        {
+          $inc: {
+            self_rate: rate,
+          },
+        },
+        { session }
+      ),
+    ]);
+
+    await session.commitTransaction();
+    session.endSession();
+    res.json({
+      success: true,
     });
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.log(error);
     res.status(500).json({
       msg: "Can't delete work",
