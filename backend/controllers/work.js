@@ -2,11 +2,6 @@ import WorkSchema from "../models/Work";
 import UserSchema from "../models/User";
 import StatisticsSchema from "../models/Statistics";
 import mongoose from "mongoose";
-const TelegramApi = require("node-telegram-bot-api");
-
-const token = "6531089377:AAGACvJXY31R4QosJeEY14i5qFf3G1xZ4Pg";
-
-const bot = new TelegramApi(token, { polling: true });
 
 export const createWork = async (req, res) => {
   const session = await mongoose.startSession();
@@ -137,17 +132,6 @@ export const deleteWork = async (req, res) => {
         msg: "Work not found",
       });
     }
-
-    bot.on("message", async (msg) => {
-      const { text } = msg;
-      const { id: chatId } = msg.chat;
-      if (text === "/start") {
-        return await bot.sendMessage(
-          chatId,
-          `SectorItemID: ${work.sector_item}, ChairID: ${work.chair}`
-        );
-      }
-    });
 
     const [stats, usersCount] = await Promise.all([
       StatisticsSchema.findOne(
