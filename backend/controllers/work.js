@@ -122,25 +122,62 @@ export const getOneWork = async (req, res) => {
 };
 
 export const deleteWork = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
     const { id } = req.params;
-    WorkSchema.findOneAndDelete({ _id: id }, (err, doc) => {
-      if (!doc) {
-        return res.status(404).json({
-          msg: "Work not found",
-        });
-      }
-      if (err) {
-        console.log(err);
-        return res.status(500).json({
-          msg: "Can't delete work",
-        });
-      }
-      res.json({
-        success: true,
+    const work = await WorkSchema.findOne({ _id: id }, {}, { session });
+    if (!work) {
+      return res.status(404).json({
+        msg: "Work not found",
       });
+    }
+    const [stats, usersCount] = await Promise.all([
+      StatisticsSchema.findOne(
+        {
+          sectorItem: work.sector_item,
+          chair: work.chair,
+        },
+        {},
+        { session }
+      ),
+      UserSchema.countDocuments(
+        {
+          role: "teacher",
+          chair: work.chair,
+        },
+        { session }
+      ),
+    ]);
+
+    if (!stats) {
+      throw new Error("Statistics not found");
+    }
+
+    const lastRate = work.self_rate;
+
+    const rate = lastRate === 0 ? 0 : (lastRate / usersCount) * -1;
+
+    await Promise.all([
+      work.delete({ session }),
+      stats.updateOne(
+        {
+          $inc: {
+            self_rate: rate,
+          },
+        },
+        { session }
+      ),
+    ]);
+
+    await session.commitTransaction();
+    session.endSession();
+    res.json({
+      success: true,
     });
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     console.log(error);
     res.status(500).json({
       msg: "Can't delete work",
