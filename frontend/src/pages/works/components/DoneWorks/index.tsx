@@ -137,7 +137,7 @@ const DoneWorks = ({ works, sectors, deadlineOver }: Props) => {
                     <Link
                       className="max-w-[180px] text-ellipsis overflow-hidden"
                       key={index}
-                      to={`/${file}`}
+                      to={`https://tsc.jbnuu.uz/${file}`}
                     >
                       {file.split("uploads/")[1]}
                     </Link>
