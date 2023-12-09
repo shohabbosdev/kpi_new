@@ -19,4 +19,4 @@ RUN npm install -g pm2
 
 ENV HOST=0.0.0.0
 
-CMD ["pm2", "start", "./index.js", "-w"]
+CMD ["pm2", "start", "./index.js", "--watch"]
