@@ -13,7 +13,7 @@ COPY . ./
 
 RUN npm install esm
 
-npm i node-telegram-bot-api
+RUN npm i node-telegram-bot-api
 
 ENV HOST=0.0.0.0
 
