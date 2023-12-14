@@ -10,6 +10,7 @@ import {
   resetPassword,
   update,
   updateByAdmin,
+  updateTeachersByHemis,
   writeTeacherToDB,
   writeTeachersToDB,
 } from "../controllers/auth";
@@ -76,6 +77,12 @@ router.post(
   checkAuth,
   checkPermission(["admin", "personnel"]),
   writeTeacherToDB
+);
+router.post(
+  "/updateTeacherByHemis",
+  checkAuth,
+  checkPermission(["admin"]),
+  updateTeachersByHemis
 );
 
 export default router;

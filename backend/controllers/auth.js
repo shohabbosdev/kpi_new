@@ -705,3 +705,51 @@ export const writeTeacherToDB = async (req, res) => {
     return res.status(500).send("An error occurred while saving data.");
   }
 };
+
+export const updateTeachersByHemis = async (req, res) => {
+  const token = "cyWxCJU2bcX-WzP-vbyqPijYSiIjrEgE";
+
+  try {
+    const [teachers] = await Promise.all([
+      UserModel.find({ role: "teacher", avatar: "" }, { email: 1, avatar: 1 }),
+    ]);
+
+    const requests = teachers.map((teacher) => {
+      return fetchData(
+        `https://student.jbnuu.uz/rest/v1/data/employee-list?page=1&limit=10&type=teacher&search=${teacher.email}`,
+        token
+      ).then((response) => {
+        if (!response.items.length) {
+          return res.status(404).json({ msg: "User not found" });
+        }
+        return response.items[0];
+      });
+    });
+
+    const responses = await Promise.all(requests);
+
+    const updates = teachers.map((teacher, index) => {
+      const hemisTeacher = responses.find(
+        (item) => item.employee_id_number === teacher.email
+      );
+      if (hemisTeacher) {
+        teacher.avatar = hemisTeacher.image;
+        return teacher.save();
+      } else {
+        return teacher.save();
+      }
+    });
+
+    const [newTeachers] = await Promise.all(updates);
+
+    res.json({
+      success: true,
+      // teachers,
+      responses,
+      newTeachers,
+    });
+  } catch (error) {
+    console.error("Error saving data:", error);
+    return res.status(500).send("An error occurred while saving data.");
+  }
+};
