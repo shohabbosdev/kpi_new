@@ -3,10 +3,10 @@ import React from "react";
 import Assessed from "./assessed";
 import NotAssessed from "./not-assessed";
 import Loader from "../../components/Loader";
-import useFetch from "../../hooks/useFetch";
 import { mainGet } from "../../lib/main";
 import { ENDPOINTS } from "../../config/endpoints";
 import deadlineOver from "../../utils/deadlineOver";
+import useStore from "../../store";
 
 const fetchData = async <T,>(
   params: T,
@@ -60,18 +60,33 @@ const fetchData = async <T,>(
 };
 
 const Assessment = () => {
+  // const needs = {
+  //   sectors: () => mainGet(ENDPOINTS.SECTORS),
+  // };
+  // const store = useFetch<
+  //   | "sectorItems"
+  //   | "deadlineForTeacher"
+  //   | "stats"
+  //   | "works"
+  //   | "faculties"
+  //   | "chairs"
+  //   | "deadlineForAssessor"
+  // >(needs);
+  const {
+    user,
+    deadlineForAssessor: { data: deadline },
+  } = useStore();
+
   const [notAssessedParams, setNotAssessedParams] = React.useState({
     rated: false,
     page: 1,
     limit: 5,
-    sector: "",
     capacity: "all",
   });
   const [assessedParams, setAssessedParams] = React.useState({
     rated: true,
     page: 1,
     limit: 5,
-    sector: "",
     capacity: "all",
   });
   const [{ assessed, notAssessed }, setWorks] = React.useState<{
@@ -93,51 +108,35 @@ const Assessment = () => {
     assessed: number;
     notAssessed: number;
   }>({ assessed: 0, notAssessed: 0 });
-  const needs = {
-    sectors: () => mainGet(ENDPOINTS.SECTORS),
-  };
-  const store = useFetch<
-    | "sectorItems"
-    | "deadlineForTeacher"
-    | "stats"
-    | "works"
-    | "faculties"
-    | "chairs"
-    | "deadlineForAssessor"
-  >(needs);
-  const {
-    sectors: { data: sectors, loading: sectorsLoading, error: sectorsError },
-    deadlineForAssessor: { data: deadline },
-  } = store;
 
   React.useEffect(() => {
     fetchData(
-      notAssessedParams,
+      { ...notAssessedParams, sector: user.sector },
       setWorks,
       setLoading,
       setError,
       "notAssessed",
       setTotal
     );
-  }, [notAssessedParams.page, notAssessedParams.sector]);
+  }, [notAssessedParams.page]);
 
   React.useEffect(() => {
     fetchData(
-      assessedParams,
+      { ...assessedParams, sector: user.sector },
       setWorks,
       setLoading,
       setError,
       "assessed",
       setTotal
     );
-  }, [assessedParams.page, assessedParams.sector]);
+  }, [assessedParams.page]);
 
-  if (assessedLoading || notAssessedLoading || sectorsLoading) {
+  if (assessedLoading || notAssessedLoading) {
     return <Loader main />;
   }
 
-  if (error || sectorsError || sectorsLoading) {
-    return <p>{error || sectorsError}</p>;
+  if (error) {
+    return <p>{error}</p>;
   }
 
   const deadlineOvered = deadlineOver({
@@ -150,7 +149,6 @@ const Assessment = () => {
       <NotAssessed
         deadlineOver={deadlineOvered}
         params={notAssessedParams}
-        sectors={sectors}
         setParams={setNotAssessedParams}
         works={notAssessed}
         total={total.notAssessed}
@@ -158,7 +156,6 @@ const Assessment = () => {
       <Assessed
         deadlineOver={deadlineOvered}
         params={assessedParams}
-        sectors={sectors}
         setParams={setAssessedParams}
         works={assessed}
         total={total.assessed}

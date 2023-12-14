@@ -2,7 +2,6 @@ import React from "react";
 import SectionTitle from "../../../components/SectionTitle";
 import { mdiCheckAll, mdiPencil } from "@mdi/js";
 import MyTable from "../../../components/MyTable";
-import Select from "../../../components/Select";
 import { Link } from "react-router-dom";
 import Icon from "../../../components/Icon";
 import sliceString from "../../../utils/sliceString";
@@ -12,27 +11,18 @@ interface Params {
   rated: boolean;
   page: number;
   limit: number;
-  sector: string;
   capacity: string;
 }
 
 interface Props {
   params: Params;
   works: Works[];
-  sectors: Sector[];
   setParams: React.Dispatch<React.SetStateAction<Params>>;
   total: number;
   deadlineOver: boolean;
 }
 
-const Assessed = ({
-  params,
-  sectors,
-  works,
-  setParams,
-  total,
-  deadlineOver,
-}: Props) => {
+const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
   return (
     <div className="mx-auto mt-14">
       <SectionTitle
@@ -51,7 +41,7 @@ const Assessed = ({
           success
           cols={[
             ["text", "Text"],
-            ["files", "File"],
+            // ["files", "File"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["user", "Bajaruvchi"],
@@ -59,49 +49,49 @@ const Assessed = ({
             ["max_rate", "Max ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
-          renderSort={(key) => {
-            if (key === "sector") {
-              return (
-                <Select
-                  options={sectors.map((sector) => ({
-                    ...sector,
-                    value: sector._id,
-                    label: sector.name,
-                  }))}
-                  onChange={(e) =>
-                    setParams((prev) => ({
-                      ...prev,
-                      sector: e.target.value,
-                      page: 1,
-                    }))
-                  }
-                  value={params.sector}
-                  dfValue=""
-                  dfValueMsg="Barchasi"
-                  dfValueDisabled={false}
-                />
-              );
-            }
-          }}
+          // renderSort={(key) => {
+          //   if (key === "sector") {
+          //     return (
+          //       <Select
+          //         options={sectors.map((sector) => ({
+          //           ...sector,
+          //           value: sector._id,
+          //           label: sector.name,
+          //         }))}
+          //         onChange={(e) =>
+          //           setParams((prev) => ({
+          //             ...prev,
+          //             sector: e.target.value,
+          //             page: 1,
+          //           }))
+          //         }
+          //         value={params.sector}
+          //         dfValue=""
+          //         dfValueMsg="Barchasi"
+          //         dfValueDisabled={false}
+          //       />
+          //     );
+          //   }
+          // }}
           render={(key, data) => {
             if (key === "user") {
               return data[key].fullName;
             }
-            if (key === "files") {
-              return (
-                <div className="flex flex-col gap-2">
-                  {data[key].map((file, index: number) => (
-                    <Link
-                      className="max-w-[180px] text-ellipsis overflow-hidden"
-                      key={index}
-                      to={`/${file}`}
-                    >
-                      {file.split("uploads/")[1]}
-                    </Link>
-                  ))}
-                </div>
-              );
-            }
+            // if (key === "files") {
+            //   return (
+            //     <div className="flex flex-col gap-2">
+            //       {data[key].map((file, index: number) => (
+            //         <Link
+            //           className="max-w-[180px] text-ellipsis overflow-hidden"
+            //           key={index}
+            //           to={`https://tsc.jbnuu.uz/${file}`}
+            //         >
+            //           {file.split("uploads/")[1]}
+            //         </Link>
+            //       ))}
+            //     </div>
+            //   );
+            // }
             if (key === "sector" || key === "sector_item") {
               return sliceString(data[key]["name"]);
             }

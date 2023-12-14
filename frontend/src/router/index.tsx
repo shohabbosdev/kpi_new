@@ -20,6 +20,7 @@ import Detail from "../pages/teachers/Detail";
 import React from "react";
 import toast from "react-hot-toast";
 import AddTeacher from "../pages/teachers/AddTeacher";
+import deadlineOver from "../utils/deadlineOver";
 
 const Router = () => {
   const {
@@ -43,14 +44,23 @@ const Router = () => {
           (1000 * 3600 * 24) +
           1
       );
+      const deadlineOvered = deadlineOver({
+        start_date: (user.role === "assessor" ? deadlineForAssessor : deadline)
+          .data?.start_date,
+        end_date: (user.role === "assessor" ? deadlineForAssessor : deadline)
+          .data?.end_date,
+      });
       if (
+        !deadlineOvered &&
         dayToDeadline >= 1 &&
         !(user.role === "personnel" || user.role === "director")
       ) {
         setTimeout(() => {
           toast(
             dayToDeadline >= 1
-              ? `Belgilangan muddat tugashiga ${dayToDeadline} kun qoldi`
+              ? dayToDeadline > 1
+                ? `Belgilangan muddat tugashiga ${dayToDeadline} kun qoldi`
+                : "Belgilangan muddatning oxirgi kuni"
               : "Belgilangan muddat tugadi",
             {
               icon: "⏰",

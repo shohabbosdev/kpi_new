@@ -1,7 +1,6 @@
 import React from "react";
 import SectionTitle from "../../../components/SectionTitle";
 import { mdiArrowRightBold, mdiFormatListChecks } from "@mdi/js";
-import Select from "../../../components/Select";
 import MyTable from "../../../components/MyTable";
 import { Link } from "react-router-dom";
 import sliceString from "../../../utils/sliceString";
@@ -12,14 +11,12 @@ interface Params {
   rated: boolean;
   page: number;
   limit: number;
-  sector: string;
   capacity: string;
 }
 
 interface Props {
   params: Params;
   works: Works[];
-  sectors: Sector[];
   setParams: React.Dispatch<React.SetStateAction<Params>>;
   total: number;
   deadlineOver: boolean;
@@ -28,7 +25,6 @@ interface Props {
 const NotAssessed = ({
   deadlineOver,
   params,
-  sectors,
   works,
   setParams,
   total,
@@ -53,57 +49,58 @@ const NotAssessed = ({
           success={false}
           cols={[
             ["text", "Text"],
-            ["files", "File"],
+            // ["files", "File"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["user", "Bajaruvchi"],
-            ["given_rate", "Qo'yilgan ball"],
+            ["self_rate", "Qo'ygan bali"],
             ["max_rate", "Max ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
-          renderSort={(key) => {
-            if (key === "sector") {
-              return (
-                <Select
-                  options={sectors.map((sector) => ({
-                    ...sector,
-                    value: sector._id,
-                    label: sector.name,
-                  }))}
-                  onChange={(e) =>
-                    setParams((prev) => ({
-                      ...prev,
-                      sector: e.target.value,
-                      page: 1,
-                    }))
-                  }
-                  value={params.sector}
-                  dfValue=""
-                  dfValueMsg="Barchasi"
-                  dfValueDisabled={false}
-                />
-              );
-            }
-          }}
+          // renderSort={(key) => {
+          //   if (key === "sector") {
+          //     return (
+          //       <Select
+          //         options={sectors.map((sector) => ({
+          //           ...sector,
+          //           value: sector._id,
+          //           label: sector.name,
+          //         }))}
+          //         onChange={(e) =>
+          //           setParams((prev) => ({
+          //             ...prev,
+          //             sector: e.target.value,
+          //             page: 1,
+          //           }))
+          //         }
+          //         value={params.sector}
+          //         dfValue=""
+          //         dfValueMsg="Barchasi"
+          //         dfValueDisabled={false}
+          //       />
+          //     );
+          //   }
+          // }}
           render={(key, data) => {
             if (key === "user") {
               return data["user"]["fullName"];
             }
-            if (key === "files") {
-              return (
-                <div className="flex flex-col gap-2">
-                  {data[key].map((file, index) => (
-                    <Link
-                      className="max-w-[180px] text-ellipsis overflow-hidden"
-                      key={index}
-                      to={`/${file}`}
-                    >
-                      {file.split("uploads/")[1]}
-                    </Link>
-                  ))}
-                </div>
-              );
-            }
+            // if (key === "files") {
+            //   return (
+            //     <div className="flex flex-col gap-2">
+            //       {data[key].map((file, index) => (
+            //         <Link
+            //           className="max-w-[180px] text-ellipsis overflow-hidden"
+            //           key={index}
+            //           target="_blank"
+            //           to={`https://tsc.jbnuu.uz/${file}`}
+            //         >
+            //           {file.split("uploads/")[1]}
+            //         </Link>
+            //       ))}
+            //     </div>
+            //   );
+            // }
             if (key === "sector" || key === "sector_item") {
               return sliceString(data[key]["name"]);
             }
