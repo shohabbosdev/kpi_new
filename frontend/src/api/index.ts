@@ -1,6 +1,6 @@
 import api from "axios";
-const BASE_URL = `https://tsc.jbnuu.uz/api`;
-const LOCAL_URL = `http://localhost:3000/api`;
+const BASE_URL = "https://tsc.jbnuu.uz/api";
+// const LOCAL_URL = `http://localhost:3000/api`;
 
 const axios = api.create({
   baseURL: BASE_URL,
