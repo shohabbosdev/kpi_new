@@ -8,8 +8,11 @@ const storage = multer.diskStorage({
     cb(null, "uploads/");
   },
   filename: (req, file, cb) => {
-    const { date } = req.query;
-    cb(null, file.originalname);
+    const filename = Buffer.from(file.originalname, "latin1").toString("utf8");
+    const splitArr = filename.split(".");
+    const ext = splitArr.pop();
+    const name = `${splitArr.join(".")}-${Date.now()}.${ext}`;
+    cb(null, name);
   },
 });
 
