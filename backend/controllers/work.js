@@ -105,7 +105,7 @@ export const getOneWork = async (req, res) => {
   try {
     const { id } = req.params;
     const work = await WorkSchema.findOne({ _id: id })
-      .populate(["sector", "sector_item"])
+      .populate(["sector", "sector_item", "user"])
       .exec();
     if (!work) {
       return res.status(404).json({

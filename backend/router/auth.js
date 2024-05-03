@@ -45,7 +45,12 @@ router.delete(
   deleteUser
 );
 router.post("/reset", checkAuth, resetPassword);
-router.get("/users", checkAuth, checkPermission(["admin"]), getUsers);
+router.get(
+  "/users",
+  checkAuth,
+  checkPermission(["admin", "assessor"]),
+  getUsers
+);
 router.get("/writeUsers", writeTeachersToDB);
 router.get(
   "/users-works",

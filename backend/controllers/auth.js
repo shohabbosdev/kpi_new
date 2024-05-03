@@ -247,7 +247,7 @@ export const resetPassword = async (req, res) => {
 };
 
 export const getUsers = async (req, res) => {
-  const { limit, page, ...params } = req.query;
+  const { fullName, limit, page, ...params } = req.query;
   const n_page = parseInt(page) - 1 || 0;
   for (let key in params) {
     if (!params[key]) {
@@ -256,11 +256,25 @@ export const getUsers = async (req, res) => {
   }
   try {
     const [users, total] = await Promise.all([
-      UserModel.find(params)
+      UserModel.find({
+        $and: [
+          { fullName: { $regex: fullName || "", $options: "i" } },
+          {
+            ...params,
+          },
+        ],
+      })
         .populate(["faculty", "chair", "sector"])
         .limit(limit)
         .skip(n_page * limit),
-      UserModel.countDocuments(params),
+      UserModel.countDocuments({
+        $and: [
+          { fullName: { $regex: fullName || "", $options: "i" } },
+          {
+            ...params,
+          },
+        ],
+      }),
     ]);
     res.json({ users, total });
   } catch (error) {
