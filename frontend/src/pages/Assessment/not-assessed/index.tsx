@@ -6,12 +6,14 @@ import { Link } from "react-router-dom";
 import sliceString from "../../../utils/sliceString";
 import Icon from "../../../components/Icon";
 import Pagination from "../../../components/Pagination";
+import ShowUsers from "../ShowUsers";
 
 interface Params {
   rated: boolean;
   page: number;
   limit: number;
   capacity: string;
+  user: string;
 }
 
 interface Props {
@@ -57,30 +59,11 @@ const NotAssessed = ({
             ["max_rate", "Max ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
-          // renderSort={(key) => {
-          //   if (key === "sector") {
-          //     return (
-          //       <Select
-          //         options={sectors.map((sector) => ({
-          //           ...sector,
-          //           value: sector._id,
-          //           label: sector.name,
-          //         }))}
-          //         onChange={(e) =>
-          //           setParams((prev) => ({
-          //             ...prev,
-          //             sector: e.target.value,
-          //             page: 1,
-          //           }))
-          //         }
-          //         value={params.sector}
-          //         dfValue=""
-          //         dfValueMsg="Barchasi"
-          //         dfValueDisabled={false}
-          //       />
-          //     );
-          //   }
-          // }}
+          renderSort={(key) => {
+            if (key === "user") {
+              return <ShowUsers type={"notAssessed"} setParams={setParams} />;
+            }
+          }}
           render={(key, data) => {
             if (key === "user") {
               return data["user"]["fullName"];

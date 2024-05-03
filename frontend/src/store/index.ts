@@ -18,12 +18,19 @@ type RemoveType<Type> = Type extends
   | "reset"
   | "setCounts"
   | "counts"
+  | "searchUsers"
+  | "setSearchUsers"
   ? never
   : Type;
 
 export type StoreKeyOf = RemoveType<keyof StoreProps>;
 
 export interface StoreProps {
+  searchUsers: {
+    assessed: string;
+    notAssessed: string;
+  };
+  setSearchUsers: (searchUsers: StoreProps["searchUsers"]) => void;
   counts: {
     teachers: number;
     works: number;
@@ -56,6 +63,13 @@ const initialData = {
 
 const useStore = create(
   devtools<StoreProps>((set) => ({
+    searchUsers: {
+      assessed: "",
+      notAssessed: "",
+    },
+    setSearchUsers(searchUsers) {
+      set({ searchUsers }, false, "setSearchUsers");
+    },
     setUser: (user: User) => set({ user }, false, "setUser"),
     setCounts: (counts) => {
       set({ counts }, false, "setCounts");

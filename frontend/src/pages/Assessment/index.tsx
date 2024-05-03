@@ -60,30 +60,20 @@ const fetchData = async <T,>(
 };
 
 const Assessment = () => {
-  // const needs = {
-  //   sectors: () => mainGet(ENDPOINTS.SECTORS),
-  // };
-  // const store = useFetch<
-  //   | "sectorItems"
-  //   | "deadlineForTeacher"
-  //   | "stats"
-  //   | "works"
-  //   | "faculties"
-  //   | "chairs"
-  //   | "deadlineForAssessor"
-  // >(needs);
   const {
     user,
     deadlineForAssessor: { data: deadline },
   } = useStore();
 
   const [notAssessedParams, setNotAssessedParams] = React.useState({
+    user: "",
     rated: false,
     page: 1,
     limit: 5,
     capacity: "all",
   });
   const [assessedParams, setAssessedParams] = React.useState({
+    user: "",
     rated: true,
     page: 1,
     limit: 5,
@@ -118,7 +108,7 @@ const Assessment = () => {
       "notAssessed",
       setTotal
     );
-  }, [notAssessedParams.page]);
+  }, [notAssessedParams.page, notAssessedParams.user]);
 
   React.useEffect(() => {
     fetchData(
@@ -129,7 +119,7 @@ const Assessment = () => {
       "assessed",
       setTotal
     );
-  }, [assessedParams.page]);
+  }, [assessedParams.page, assessedParams.user]);
 
   if (assessedLoading || notAssessedLoading) {
     return <Loader main />;

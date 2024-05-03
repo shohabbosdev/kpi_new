@@ -6,12 +6,14 @@ import { Link } from "react-router-dom";
 import Icon from "../../../components/Icon";
 import sliceString from "../../../utils/sliceString";
 import Pagination from "../../../components/Pagination";
+import ShowUsers from "../ShowUsers";
 
 interface Params {
   rated: boolean;
   page: number;
   limit: number;
   capacity: string;
+  user: string;
 }
 
 interface Props {
@@ -41,7 +43,6 @@ const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
           success
           cols={[
             ["text", "Text"],
-            // ["files", "File"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["user", "Bajaruvchi"],
@@ -49,30 +50,11 @@ const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
             ["max_rate", "Max ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
-          // renderSort={(key) => {
-          //   if (key === "sector") {
-          //     return (
-          //       <Select
-          //         options={sectors.map((sector) => ({
-          //           ...sector,
-          //           value: sector._id,
-          //           label: sector.name,
-          //         }))}
-          //         onChange={(e) =>
-          //           setParams((prev) => ({
-          //             ...prev,
-          //             sector: e.target.value,
-          //             page: 1,
-          //           }))
-          //         }
-          //         value={params.sector}
-          //         dfValue=""
-          //         dfValueMsg="Barchasi"
-          //         dfValueDisabled={false}
-          //       />
-          //     );
-          //   }
-          // }}
+          renderSort={(key) => {
+            if (key === "user") {
+              return <ShowUsers type="assessed" setParams={setParams} />;
+            }
+          }}
           render={(key, data) => {
             if (key === "user") {
               return data[key].fullName;

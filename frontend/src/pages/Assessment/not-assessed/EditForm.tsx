@@ -86,6 +86,12 @@ const EditForm = ({
 
   return (
     <>
+      <div className="relative z-0 w-full mb-6 group">
+        <h3 className="block font-bold mb-2 cursor-pointer">Bajaruvchi</h3>
+        <p className="text-lg text-gray-500 dark:text-gray-400">
+          {work.user.fullName}
+        </p>
+      </div>
       <form onSubmit={handleSubmit}>
         <div className="relative z-0 w-full mb-6 group">
           <Textarea
