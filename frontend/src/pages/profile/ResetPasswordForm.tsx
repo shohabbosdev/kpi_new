@@ -45,10 +45,10 @@ const ResetPasswordForm = ({ user }: { user: User }) => {
         <div className="flex-1">
           <div className="mb-6">
             <Input
-              text="Current password"
+              text="Joriy parol"
               name="password"
               type="password"
-              requiredMsg="Required. Your current password"
+              requiredMsg="Majburiy. Sizning joriy parolingiz"
               required
               icon={mdiOnepassword}
             />
@@ -56,20 +56,20 @@ const ResetPasswordForm = ({ user }: { user: User }) => {
           <hr className="my-6 -mx-6 border-t border-gray-100" />
           <div className="mb-6">
             <Input
-              text="New password"
+              text="Yangi parol"
               name="newPassword"
               type="password"
-              requiredMsg="Required. New password"
+              requiredMsg="Majburiy. Sizning yangi parolingiz"
               required
               icon={mdiFormTextboxPassword}
             />
           </div>
           <div className="mb-6">
             <Input
-              text="Confirm password"
+              text="Yangi parolni tasdiqlash"
               name="confirmPassword"
               type="password"
-              requiredMsg="Required. New password one more time"
+              requiredMsg="Majburiy. Yangi parolingizni yana bir marta qaytaring"
               required
               icon={mdiFormTextboxPassword}
               min={6}

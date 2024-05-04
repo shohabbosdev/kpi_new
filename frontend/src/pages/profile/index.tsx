@@ -37,7 +37,7 @@ const Profile = () => {
 
   return (
     <>
-      <SectionTitle iconSize={32} icon={mdiAccount} title="Profile" main />
+      <SectionTitle iconSize={32} icon={mdiAccount} title="Profil" main />
       <ShowAvatar user={user} />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <UserDataForm />

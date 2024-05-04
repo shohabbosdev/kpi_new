@@ -62,7 +62,9 @@ const Navbar = ({
                   <span className="inline-flex justify-center items-center w-6 h-6 transition-colors">
                     <Icon size={16} path={mdiAccount} />
                   </span>
-                  <span className="px-2 transition-colors ">My Profile</span>
+                  <span className="px-2 transition-colors ">
+                    Mening profilim
+                  </span>
                 </div>
               </Link>
               <hr className="block lg:my-0.5 border-t border-gray-100" />
@@ -74,7 +76,7 @@ const Navbar = ({
                   <span className="inline-flex justify-center items-center w-6 h-6 transition-colors">
                     <Icon path={mdiLogout} size={16} />
                   </span>
-                  <span className="px-2 transition-colors ">Log Out</span>
+                  <span className="px-2 transition-colors ">Chiqish</span>
                 </div>
               </button>
             </div>

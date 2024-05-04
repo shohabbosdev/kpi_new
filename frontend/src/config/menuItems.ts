@@ -9,7 +9,7 @@ import {
 const menuItems = [
   {
     icon: mdiMonitorDashboard,
-    title: "Dashboard",
+    title: "Asosiy sahifa",
     link: "/",
     allowedRoles: [
       "teacher",
@@ -24,7 +24,7 @@ const menuItems = [
   },
   {
     icon: mdiFileDocumentEditOutline,
-    title: "Works",
+    title: "Topshiriqlar",
     link: "/works",
     allowedRoles: ["teacher", "admin"],
   },
@@ -42,7 +42,7 @@ const menuItems = [
   // },
   {
     icon: mdiAccountCircle,
-    title: "Profile",
+    title: "Profil",
     link: "/profile",
     allowedRoles: ["all"],
   },
@@ -54,7 +54,7 @@ const menuItems = [
   // },
   {
     icon: mdiAccountGroup,
-    title: "Teachers",
+    title: "O'qituvchilar",
     link: "/teachers",
     allowedRoles: [
       "director",
@@ -66,7 +66,7 @@ const menuItems = [
   },
   {
     icon: mdiAccountGroup,
-    title: "Users",
+    title: "Foydalanuvchilar",
     link: "/users",
     allowedRoles: ["admin"],
   },
