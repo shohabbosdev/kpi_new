@@ -21,6 +21,7 @@ import React from "react";
 import toast from "react-hot-toast";
 import AddTeacher from "../pages/teachers/AddTeacher";
 import deadlineOver from "../utils/deadlineOver";
+import Assessors from "../pages/assessors";
 
 const Router = () => {
   const {
@@ -125,6 +126,15 @@ const Router = () => {
               <Route path="assessment">
                 <Route index element={<Navigate to="/" replace />} />
                 <Route path=":id" element={<SetAssessment />} />
+              </Route>
+            </Route>
+            <Route
+              element={
+                <RequiredAuth allowedRoles={["admin", "director", "manager"]} />
+              }
+            >
+              <Route path="assessors">
+                <Route index element={<Assessors />} />
               </Route>
             </Route>
             <Route

@@ -1,6 +1,7 @@
 enum ENDPOINTS {
   STATISTICS = "/statistics",
   WORKS = "/work",
+  WORKS_UNCHECKED = "/work/unchecked",
   SECTORS = "/sector",
   CHAIRS = "/chair",
   FACULTIES = "/faculty",

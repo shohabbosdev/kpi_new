@@ -5,6 +5,7 @@ import {
   createWork,
   deleteWork,
   getOneWork,
+  getUncheckedWorksBySectors,
   getWorks,
   updateWork,
 } from "../controllers/work";
@@ -15,6 +16,12 @@ const router = new Router();
 
 router.post("/", checkAuth, checkPermission(["teacher"]), deadline, createWork);
 router.get("/", checkAuth, getWorks);
+router.get(
+  "/unchecked",
+  checkAuth,
+  checkPermission(["admin", "director"]),
+  getUncheckedWorksBySectors
+);
 router.get("/:id", getOneWork);
 router.delete(
   "/:id",

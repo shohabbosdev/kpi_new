@@ -4,6 +4,7 @@ import {
   mdiCalendarClockOutline,
   mdiFileDocumentEditOutline,
   mdiMonitorDashboard,
+  mdiAccountMultipleCheck,
 } from "@mdi/js";
 
 const menuItems = [
@@ -40,12 +41,6 @@ const menuItems = [
   //     "chair_manager",
   //   ],
   // },
-  {
-    icon: mdiAccountCircle,
-    title: "Profil",
-    link: "/profile",
-    allowedRoles: ["all"],
-  },
   // {
   //   icon: mdiCheckboxMultipleMarkedCircleOutline,
   //   title: "Assessment",
@@ -65,6 +60,12 @@ const menuItems = [
     ],
   },
   {
+    icon: mdiAccountMultipleCheck,
+    title: "Baholovchilar",
+    link: "/assessors",
+    allowedRoles: ["admin", "director", "manager"],
+  },
+  {
     icon: mdiAccountGroup,
     title: "Foydalanuvchilar",
     link: "/users",
@@ -75,6 +76,12 @@ const menuItems = [
     title: "Deadline",
     link: "/deadline",
     allowedRoles: ["director", "admin"],
+  },
+  {
+    icon: mdiAccountCircle,
+    title: "Profil",
+    link: "/profile",
+    allowedRoles: ["all"],
   },
 ];
 

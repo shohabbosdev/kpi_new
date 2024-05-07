@@ -101,6 +101,79 @@ export const getWorks = async (req, res) => {
   }
 };
 
+export const getUncheckedWorksBySectors = async (req, res) => {
+  try {
+    const pipeline = [
+      {
+        $group: {
+          _id: "$sector",
+          uncheckedWorks: {
+            $sum: {
+              $cond: [{ $eq: ["$rated", false] }, 1, 0],
+            },
+          },
+          allWorks: { $sum: 1 },
+        },
+      },
+      {
+        $lookup: {
+          from: "sectors",
+          localField: "_id",
+          foreignField: "_id",
+          as: "sector",
+        },
+      },
+      {
+        $lookup: {
+          from: "users",
+          let: { sectorId: "$_id" },
+          pipeline: [
+            {
+              $match: {
+                $expr: {
+                  $and: [
+                    { $eq: ["$sector", "$$sectorId"] },
+                    { $eq: ["$role", "assessor"] },
+                  ],
+                },
+              },
+            },
+            {
+              $project: {
+                _id: 1,
+                fullName: 1,
+                avatar: 1,
+                post: 1,
+              },
+            },
+          ],
+          as: "user",
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          sector: { $arrayElemAt: ["$sector", 0] },
+          uncheckedWorks: 1,
+          allWorks: 1,
+          user: {
+            $arrayElemAt: ["$user", 0],
+          },
+        },
+      },
+    ];
+
+    const results = await WorkSchema.aggregate(pipeline).exec();
+
+    res.status(200).json(results);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      msg: "Can't get works",
+    });
+  }
+};
+
 export const getOneWork = async (req, res) => {
   try {
     const { id } = req.params;
