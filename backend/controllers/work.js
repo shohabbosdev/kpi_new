@@ -1,9 +1,9 @@
-import WorkSchema from "../models/Work";
-import UserSchema from "../models/User";
-import StatisticsSchema from "../models/Statistics";
-import mongoose from "mongoose";
+const WorkSchema = require("../models/Work.js");
+const UserSchema = require("../models/User.js");
+const StatisticsSchema = require("../models/Statistics.js");
+const mongoose = require("mongoose");
 
-export const createWork = async (req, res) => {
+const createWork = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
   try {
@@ -71,7 +71,7 @@ export const createWork = async (req, res) => {
   }
 };
 
-export const getWorks = async (req, res) => {
+const getWorks = async (req, res) => {
   const { limit, page, ...params } = req.query;
   const n_page = parseInt(page) - 1 || 0;
   for (let key in params) {
@@ -101,7 +101,7 @@ export const getWorks = async (req, res) => {
   }
 };
 
-export const getUncheckedWorksBySectors = async (req, res) => {
+const getUncheckedWorksBySectors = async (req, res) => {
   try {
     const pipeline = [
       {
@@ -174,7 +174,7 @@ export const getUncheckedWorksBySectors = async (req, res) => {
   }
 };
 
-export const getOneWork = async (req, res) => {
+const getOneWork = async (req, res) => {
   try {
     const { id } = req.params;
     const work = await WorkSchema.findOne({ _id: id })
@@ -194,7 +194,7 @@ export const getOneWork = async (req, res) => {
   }
 };
 
-export const deleteWork = async (req, res) => {
+const deleteWork = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
   try {
@@ -259,7 +259,7 @@ export const deleteWork = async (req, res) => {
   }
 };
 
-export const updateWork = async (req, res) => {
+const updateWork = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
   try {
@@ -321,4 +321,13 @@ export const updateWork = async (req, res) => {
       error,
     });
   }
+};
+
+module.exports = {
+  createWork,
+  getWorks,
+  getUncheckedWorksBySectors,
+  getOneWork,
+  deleteWork,
+  updateWork,
 };

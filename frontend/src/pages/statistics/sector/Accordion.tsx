@@ -7,9 +7,9 @@ import AccordionItem from "./AccordionItem";
 const Accordion = () => {
   const cols = [
     ["name", "Nomi"],
-    ["progress", "Progress"],
+    ["progress", "Jarayon ko'rsatkichi"],
     ["ball", "To'plagan bali"],
-    ["rate", "Max ball"],
+    ["rate", "Maksimal ball"],
   ];
 
   const {

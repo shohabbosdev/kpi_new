@@ -1,12 +1,12 @@
-import { Router } from "express";
+const { Router } = require("express");
 
-import checkAuth from "../middlewares/checkAuth";
-import {
+const checkAuth = require("../middlewares/checkAuth.js");
+const {
   createDeadline,
   getDeadlines,
   updateDeadline,
-} from "../controllers/deadline";
-import checkPermission from "../middlewares/checkPermission";
+} = require("../controllers/deadline.js");
+const checkPermission = require("../middlewares/checkPermission.js");
 
 const router = new Router();
 
@@ -24,4 +24,4 @@ router.patch(
   updateDeadline
 );
 
-export default router;
+module.exports = router;

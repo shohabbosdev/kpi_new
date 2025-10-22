@@ -1,6 +1,6 @@
-import DeadlineSchema from "../models/Deadline";
+const DeadlineSchema = require("../models/Deadline.js");
 
-export const createDeadline = async (req, res) => {
+const createDeadline = async (req, res) => {
   try {
     const { passing_rate, start_date, end_date, for: forr } = req.body;
     const doc = new DeadlineSchema({
@@ -21,7 +21,7 @@ export const createDeadline = async (req, res) => {
   }
 };
 
-export const getDeadlines = async (req, res) => {
+const getDeadlines = async (req, res) => {
   const params = req.query;
   try {
     const deadline = await DeadlineSchema.findOne(params || {});
@@ -34,7 +34,7 @@ export const getDeadlines = async (req, res) => {
   }
 };
 
-// export const getOneDeadline = async (req, res) => {
+// const getOneDeadline = async (req, res) => {
 //   try {
 //     const { id } = req.params;
 //     const deadline = await DeadlineSchema.findOne({ _id: id });
@@ -52,7 +52,7 @@ export const getDeadlines = async (req, res) => {
 //   }
 // };
 
-// export const deleteDeadline = async (req, res) => {
+// const deleteDeadline = async (req, res) => {
 //   try {
 //     const { id } = req.params;
 //     DeadlineSchema.findOneAndDelete({ _id: id }, (err, doc) => {
@@ -79,7 +79,7 @@ export const getDeadlines = async (req, res) => {
 //   }
 // };
 
-export const updateDeadline = async (req, res) => {
+const updateDeadline = async (req, res) => {
   try {
     const { start_date, end_date, passing_rate } = req.body;
     const { for: forr } = req.query;
@@ -100,4 +100,10 @@ export const updateDeadline = async (req, res) => {
       msg: "Can't update deadline",
     });
   }
+};
+
+module.exports = {
+  createDeadline,
+  getDeadlines,
+  updateDeadline,
 };

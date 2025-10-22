@@ -1,6 +1,6 @@
-import SectorSchema from "../models/Sector";
+const SectorSchema = require("../models/Sector.js");
 
-export const createSector = async (req, res) => {
+const createSector = async (req, res) => {
   try {
     const doc = new SectorSchema(req.body);
 
@@ -15,7 +15,7 @@ export const createSector = async (req, res) => {
   }
 };
 
-export const getSectors = async (req, res) => {
+const getSectors = async (req, res) => {
   try {
     const sectors = await SectorSchema.find();
     res.json(sectors);
@@ -27,7 +27,7 @@ export const getSectors = async (req, res) => {
   }
 };
 
-export const getOneSector = async (req, res) => {
+const getOneSector = async (req, res) => {
   try {
     const { id } = req.params;
     const sector = await SectorSchema.findOne({ _id: id });
@@ -45,7 +45,7 @@ export const getOneSector = async (req, res) => {
   }
 };
 
-export const deleteSector = async (req, res) => {
+const deleteSector = async (req, res) => {
   try {
     const { id } = req.params;
     SectorSchema.findOneAndDelete({ _id: id }, (err, doc) => {
@@ -72,7 +72,7 @@ export const deleteSector = async (req, res) => {
   }
 };
 
-export const updateSector = async (req, res) => {
+const updateSector = async (req, res) => {
   try {
     const { id } = req.params;
     const sector = await SectorSchema.findOneAndUpdate({ _id: id }, req.body, {
@@ -93,4 +93,12 @@ export const updateSector = async (req, res) => {
       msg: "Can't update sector",
     });
   }
+};
+
+module.exports = {
+  createSector,
+  getSectors,
+  getOneSector,
+  deleteSector,
+  updateSector,
 };

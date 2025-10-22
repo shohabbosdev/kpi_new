@@ -26,6 +26,16 @@ body {
   user-select: none;
 }
 
+/* Dark mode global styles */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #111827; /* gray-900 */
+  color: #f9fafb; /* gray-50 */
+}
+
 /* progress bar */
 progress {
   @apply h-3 rounded-full overflow-hidden;
@@ -35,48 +45,99 @@ progress.danger::-webkit-progress-bar {
   @apply bg-red-200;
 }
 
+.dark progress.danger::-webkit-progress-bar {
+  background-color: #7f1d1d; /* red-900 */
+}
+
 progress.danger::-webkit-progress-value {
   @apply bg-red-500;
+}
+
+.dark progress.danger::-webkit-progress-value {
+  background-color: #f87171; /* red-400 */
 }
 
 progress.danger::-moz-progress-bar {
   @apply bg-red-500;
 }
 
+.dark progress.danger::-moz-progress-bar {
+  background-color: #f87171; /* red-400 */
+}
+
 progress.danger::-ms-fill {
   @apply bg-red-500 border-0;
+}
+
+.dark progress.danger::-ms-fill {
+  background-color: #f87171; /* red-400 */
+  border: 0;
 }
 
 progress.warning::-webkit-progress-bar {
   @apply bg-yellow-200;
 }
 
+.dark progress.warning::-webkit-progress-bar {
+  background-color: #78350f; /* yellow-900 */
+}
+
 progress.warning::-webkit-progress-value {
   @apply bg-yellow-500;
+}
+
+.dark progress.warning::-webkit-progress-value {
+  background-color: #fbbf24; /* yellow-400 */
 }
 
 progress.warning::-moz-progress-bar {
   @apply bg-yellow-500;
 }
 
+.dark progress.warning::-moz-progress-bar {
+  background-color: #fbbf24; /* yellow-400 */
+}
+
 progress.warning::-ms-fill {
   @apply bg-yellow-500 border-0;
+}
+
+.dark progress.warning::-ms-fill {
+  background-color: #fbbf24; /* yellow-400 */
+  border: 0;
 }
 
 progress.success::-webkit-progress-bar {
   @apply bg-green-200;
 }
 
+.dark progress.success::-webkit-progress-bar {
+  background-color: #064e3b; /* green-900 */
+}
+
 progress.success::-webkit-progress-value {
   @apply bg-green-500;
+}
+
+.dark progress.success::-webkit-progress-value {
+  background-color: #4ade80; /* green-400 */
 }
 
 progress.success::-moz-progress-bar {
   @apply bg-green-500;
 }
 
+.dark progress.success::-moz-progress-bar {
+  background-color: #4ade80; /* green-400 */
+}
+
 progress.success::-ms-fill {
   @apply bg-green-500 border-0;
+}
+
+.dark progress.success::-ms-fill {
+  background-color: #4ade80; /* green-400 */
+  border: 0;
 }
 
 .aside-scrollbars::-webkit-scrollbar {
@@ -101,8 +162,16 @@ progress.success::-ms-fill {
   @apply bg-white;
 }
 
+.dark .accordion label.accordion-item:nth-of-type(odd) {
+  background-color: #1f2937; /* gray-800 */
+}
+
 .accordion .accordion-content:nth-of-type(even) {
   @apply bg-white;
+}
+
+.dark .accordion .accordion-content:nth-of-type(even) {
+  background-color: #1f2937; /* gray-800 */
 }
 
 .accordion-content {
@@ -117,6 +186,12 @@ progress.success::-ms-fill {
 .accordion-checkbox:checked + .accordion-item {
   @apply !bg-slate-600 text-white;
 }
+
+.dark .accordion-checkbox:checked + .accordion-item {
+  background-color: #374151 !important; /* gray-700 */
+  color: white;
+}
+
 .accordion-checkbox:checked + label + .accordion-content {
   max-height: max-content;
 }
@@ -131,4 +206,72 @@ progress.success::-ms-fill {
 
 .accordion-item {
   @apply border-gray-300 border-t;
+}
+
+.dark .accordion-item {
+  border-color: #4b5563; /* gray-600 */
+}
+
+/* Table styles for dark mode */
+.dark table {
+  color: #d1d5db; /* gray-300 */
+}
+
+.dark thead {
+  color: white;
+}
+
+.dark tbody tr {
+  background-color: white;
+  color: #111827; /* gray-900 */
+}
+
+.dark tbody tr:nth-child(even) {
+  background-color: #f9fafb; /* gray-50 */
+}
+
+.dark .dark\:bg-gray-800 tbody tr,
+.dark .dark\:bg-gray-800 tbody tr:nth-child(even) {
+  background-color: #1f2937; /* gray-800 */
+  color: white;
+}
+
+.dark tbody tr:hover {
+  background-color: #f3f4f6; /* gray-100 */
+}
+
+.dark .dark\:bg-gray-700 tbody tr:hover {
+  background-color: #374151; /* gray-700 */
+}
+
+/* Form elements in dark mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #374151; /* gray-700 */
+  color: white;
+  border-color: #4b5563; /* gray-600 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #9ca3af; /* gray-400 */
+}
+
+.dark label {
+  color: #d1d5db; /* gray-300 */
+}
+
+/* Links in dark mode */
+.dark a {
+  color: #60a5fa; /* blue-400 */
+}
+
+.dark a:hover {
+  color: #93c5fd; /* blue-300 */
+}
+
+/* Buttons in dark mode */
+.dark button {
+  color: white;
 }

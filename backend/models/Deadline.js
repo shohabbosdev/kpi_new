@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const DeadlineSchema = new mongoose.Schema({
   start_date: {
@@ -18,4 +18,4 @@ const DeadlineSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Deadline", DeadlineSchema);
+module.exports = mongoose.model("Deadline", DeadlineSchema);

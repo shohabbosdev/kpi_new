@@ -21,9 +21,9 @@ const DashboardCard = ({
   return (
     <CardWrapper className={`gap-5 items-center col-span-1 ${className}`}>
       <div className="flex flex-col justify-between w-full items-center gap-5">
-        <span className="text-lg text-gray-500 w-full">{text}</span>
+        <span className="text-lg text-gray-500 dark:text-gray-400 w-full">{text}</span>
         <div className="flex justify-between gap-3 w-full">
-          <h1 className="text-5xl font-semibold">{title}</h1>
+          <h1 className="text-5xl font-semibold dark:text-white">{title}</h1>
           <Icon
             path={icon}
             size={30}

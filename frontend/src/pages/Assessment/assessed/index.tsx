@@ -42,12 +42,13 @@ const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
           }}
           success
           cols={[
+            ["#", "T/R"],
             ["text", "Text"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["user", "Bajaruvchi"],
             ["given_rate", "Qo'yilgan ball"],
-            ["max_rate", "Max ball"],
+            ["max_rate", "Maksimal ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
           renderSort={(key) => {
@@ -55,7 +56,11 @@ const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
               return <ShowUsers type="assessed" setParams={setParams} />;
             }
           }}
-          render={(key, data) => {
+          render={(key, data, index) => {
+            if (key === "#") {
+              // Calculate serial number based on current page and limit
+              return (params.page - 1) * params.limit + index + 1;
+            }
             if (key === "user") {
               return data[key].fullName;
             }
@@ -66,7 +71,7 @@ const Assessed = ({ params, works, setParams, total, deadlineOver }: Props) => {
             //         <Link
             //           className="max-w-[180px] text-ellipsis overflow-hidden"
             //           key={index}
-            //           to={`https://tsc.jbnuu.uz/${file}`}
+            //           to={`https://kpi.jbnuu.uz/${file}`}
             //         >
             //           {file.split("uploads/")[1]}
             //         </Link>

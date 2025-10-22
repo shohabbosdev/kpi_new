@@ -80,7 +80,7 @@ const CreateForm = ({
       sectorItems.find((sector) => sector._id === sectorItem)?.rate!
     ) {
       return toast.error(
-        "O'z bahoyingiz max balldan katta bo'lishi mumkin emas"
+        "O'z bahoyingiz maksimal belgilangan balldan katta bo'lishi mumkin emas"
       );
     }
 
@@ -123,7 +123,7 @@ const CreateForm = ({
                 <div className="flex gap-2" key={index}>
                   <Link
                     target="_blank"
-                    to={`https://tsc.jbnuu.uz/${f.path}`}
+                    to={`https://kpi.jbnuu.uz/${f.path}`}
                     className="text-lg text-gray-500 dark:text-gray-400"
                   >
                     {f.filename}

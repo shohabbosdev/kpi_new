@@ -1,11 +1,11 @@
-import mongoose from "mongoose";
-import UserSchema from "../models/User";
-import ChairSchema from "../models/Chair";
-import FacultySchema from "../models/Faculty";
-import SectorSchema from "../models/Sector";
-import exceljs from "exceljs";
+const mongoose = require("mongoose");
+const UserSchema = require("../models/User.js");
+const ChairSchema = require("../models/Chair.js");
+const FacultySchema = require("../models/Faculty.js");
+const SectorSchema = require("../models/Sector.js");
+const exceljs = require("exceljs");
 
-export const exportFile = async (req, res) => {
+const exportFile = async (req, res) => {
   const params = req.query;
   if (params.faculty) {
     params.faculty = mongoose.Types.ObjectId(params.faculty);
@@ -161,4 +161,8 @@ export const exportFile = async (req, res) => {
       error,
     });
   }
+};
+
+module.exports = {
+  exportFile,
 };

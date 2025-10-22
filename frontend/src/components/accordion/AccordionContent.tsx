@@ -25,15 +25,15 @@ const AccordionContent = ({ sector_id }: Props) => {
 
   return (
     <div className="accordion-content col-span-full flex flex-col">
-      <div className="grid grid-cols-11 gap-3 px-3 pt-3 mb-2">
+      <div className="grid grid-cols-11 gap-3 px-3 pt-3 mb-2 dark:text-white">
         <div className="col-span-3">
           <p>Nomi</p>
         </div>
         <div className="col-span-3">
-          <p>Text</p>
+          <p>Matn</p>
         </div>
         <div className="col-span-2">
-          <p>File</p>
+          <p>Fayl</p>
         </div>
         <div className="col-span-1">
           <p>Qo'ygan bali</p>
@@ -42,11 +42,11 @@ const AccordionContent = ({ sector_id }: Props) => {
           <p>Qo'yilgan ball</p>
         </div>
         <div className="col-span-1">
-          <p>Max ball</p>
+          <p>Maksimal ball</p>
         </div>
       </div>
       {!filteredWorks.length ? (
-        <h1 className="text-center text-3xl text-red-500 my-5 font-medium">
+        <h1 className="text-center text-3xl text-red-500 my-5 font-medium dark:text-red-400">
           Bajarilgan ishlar mavjud emas!
         </h1>
       ) : (

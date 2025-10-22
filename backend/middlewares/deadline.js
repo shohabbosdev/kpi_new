@@ -1,6 +1,6 @@
-import DeadlineSchema from "../models/Deadline";
+const DeadlineSchema = require("../models/Deadline.js");
 
-export default async (req, res, next) => {
+module.exports = async (req, res, next) => {
   const deadline = await DeadlineSchema.findOne({
     for: req.role === "assessor" ? "assessor" : "teacher",
   });

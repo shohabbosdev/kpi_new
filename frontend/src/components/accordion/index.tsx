@@ -7,9 +7,9 @@ import useStore from "../../store";
 const Accordion = () => {
   const cols = [
     ["name", "Nomi"],
-    ["progress", "Progress"],
+    ["progress", "Jarayon ko'rsatkichi"],
     ["ball", "Ball"],
-    ["rate", "Max ball"],
+    ["rate", "Maksimal ball"],
   ];
 
   const { sectors, works, deadlineForTeacher: deadline } = useStore();

@@ -65,7 +65,7 @@ const Next = () => (
 );
 
 const Dots = () => (
-  <button className="text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md">
+  <button className="text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md">
     ...
   </button>
 );
@@ -73,7 +73,7 @@ const Dots = () => (
 const Pagination = ({
   currentPage = 1,
   setCurrentPage,
-  allPages = 10,
+  allPages: allPagesProp = 1,
 }: {
   currentPage: number;
   setCurrentPage:
@@ -81,44 +81,48 @@ const Pagination = ({
     | ((page: number) => void);
   allPages: number;
 }) => {
+  // Ensure allPages is a valid positive number
+  const allPages = Math.max(1, Math.floor(allPagesProp) || 1);
+  const currentPageSafe = Math.max(1, Math.min(currentPage, allPages));
+  
   return (
     <div className="flex items-center justify-center py-10 lg:px-0 sm:px-6 px-4">
-      <div className="lg:w-3/5 w-full  flex items-center justify-center sm:justify-between border-gray-200">
+      <div className="lg:w-3/5 w-full flex items-center justify-center sm:justify-between border-gray-200 dark:border-gray-700">
         <button
-          disabled={currentPage === 1}
-          onClick={() => setCurrentPage(currentPage - 1)}
-          className="hidden sm:flex items-center text-gray-600 hover:text-indigo-700 "
+          disabled={currentPageSafe === 1}
+          onClick={() => setCurrentPage(currentPageSafe - 1)}
+          className="hidden sm:flex items-center text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400"
         >
           <Prev />
-          <p className="text-sm ml-3 font-medium leading-none ">Oldingi</p>
+          <p className="text-sm ml-3 font-medium leading-none">Oldingi</p>
         </button>
         <div className="flex">
           {allPages >= 10 ? (
             <>
-              {currentPage >= 1 + 5 && (
+              {currentPageSafe >= 1 + 5 && (
                 <>
                   <button
                     onClick={() => setCurrentPage(1)}
-                    className="text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md"
+                    className="text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md"
                   >
                     1
                   </button>
-                  {currentPage !== 1 + 5 && <Dots />}
+                  {currentPageSafe !== 1 + 5 && <Dots />}
                 </>
               )}
               {Array(allPages)
                 .fill(null)
                 .map((_, i) => {
-                  if (currentPage <= 3) {
+                  if (currentPageSafe <= 3) {
                     if (i < 5) {
                       return (
                         <button
                           key={i}
                           onClick={() => setCurrentPage(i + 1)}
                           className={
-                            currentPage === i + 1
-                              ? "text-sm font-medium leading-none  text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
-                              : "text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md"
+                            currentPageSafe === i + 1
+                              ? "text-sm font-medium leading-none text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
+                              : "text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md"
                           }
                         >
                           {i + 1}
@@ -126,15 +130,15 @@ const Pagination = ({
                       );
                     }
                   } else {
-                    if (i + 1 >= currentPage - 4 && i + 1 <= currentPage + 4) {
+                    if (i + 1 >= currentPageSafe - 4 && i + 1 <= currentPageSafe + 4) {
                       return (
                         <button
                           key={i}
                           onClick={() => setCurrentPage(i + 1)}
                           className={
-                            currentPage === i + 1
-                              ? "text-sm font-medium leading-none  text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
-                              : "text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md"
+                            currentPageSafe === i + 1
+                              ? "text-sm font-medium leading-none text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
+                              : "text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md"
                           }
                         >
                           {i + 1}
@@ -143,12 +147,12 @@ const Pagination = ({
                     }
                   }
                 })}
-              {currentPage <= allPages - 5 && (
+              {currentPageSafe <= allPages - 5 && (
                 <>
-                  {currentPage <= allPages - 5 && <Dots />}
+                  {currentPageSafe <= allPages - 5 && <Dots />}
                   <button
                     onClick={() => setCurrentPage(allPages)}
-                    className="text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md"
+                    className="text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md"
                   >
                     {allPages}
                   </button>
@@ -164,9 +168,9 @@ const Pagination = ({
                     key={i}
                     onClick={() => setCurrentPage(i + 1)}
                     className={
-                      currentPage === i + 1
-                        ? "text-sm font-medium leading-none  text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
-                        : "text-sm font-medium leading-none  text-gray-600 hover:text-indigo-700 border border-transparent mr-4 w-7 h-7 rounded-md"
+                      currentPageSafe === i + 1
+                        ? "text-sm font-medium leading-none text-white border border-indigo-400 bg-indigo-400 mr-4 w-7 h-7 rounded-md"
+                        : "text-sm font-medium leading-none text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400 border border-transparent mr-4 w-7 h-7 rounded-md"
                     }
                   >
                     {i + 1}
@@ -176,9 +180,9 @@ const Pagination = ({
           )}
         </div>
         <button
-          disabled={currentPage === allPages}
-          onClick={() => setCurrentPage(currentPage + 1)}
-          className="hidden sm:flex items-center text-gray-600 hover:text-indigo-700 "
+          disabled={currentPageSafe === allPages}
+          onClick={() => setCurrentPage(currentPageSafe + 1)}
+          className="hidden sm:flex items-center text-gray-600 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-400"
         >
           <p className="text-sm font-medium leading-none mr-3">Keyingi</p>
           <Next />

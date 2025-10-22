@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const Statistics = new mongoose.Schema({
   chair: {
@@ -27,4 +27,4 @@ const Statistics = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Statistics", Statistics);
+module.exports = mongoose.model("Statistics", Statistics);

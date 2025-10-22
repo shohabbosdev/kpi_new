@@ -10,7 +10,7 @@ import useStore from "../store";
 
 const Layout = () => {
   const navigate = useNavigate();
-  const { user, setUser, setData } = useStore();
+  const { user, setUser, setData, theme } = useStore();
   const [loading, setLoading] = React.useState(false);
   React.useEffect(() => {
     if (!user.email) {
@@ -24,9 +24,9 @@ const Layout = () => {
   }
 
   return (
-    <main className="overflow-hidden lg:overflow-visible">
+    <main className={`overflow-hidden lg:overflow-visible ${theme === 'dark' ? 'dark' : ''}`}>
       <div
-        className={`xl:pl-60  pt-14 min-h-screen w-screen transition-position lg:w-auto bg-gray-100  ${
+        className={`xl:pl-60 pt-14 min-h-screen w-screen transition-position lg:w-auto bg-gray-100 dark:bg-gray-900 ${
           sidebarOpen ? "ml-60" : ""
         }`}
       >

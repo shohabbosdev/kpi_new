@@ -13,19 +13,14 @@ services:
     volumes:
      - ./backend:/app
      - /app/node_modules
-    # volumes:
-    #   - ./backend/:/app
-    # networks:
-    #  - kpi_network
-#   frontend:
-#     container_name: kpi_frontend
-#     build: ./frontend
-#     ports:
-#       - "9001:5173"
-#     environment:
-#       - VITE_REACT_APP_BASE_URL=${VITE_REACT_APP_BASE_URL}
-#     networks:
-#      - kpi_network
-# networks:
-#   kpi_network:
-#     name: kpi_network
+
+  frontend:
+    container_name: kpi_frontend
+    build: ./frontend
+    ports:
+      - "9001:5173"
+    environment:
+      - VITE_REACT_APP_BASE_URL=http://localhost:9050
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules

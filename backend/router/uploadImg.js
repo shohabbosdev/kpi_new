@@ -1,5 +1,5 @@
-import multer from "multer";
-import { Router } from "express";
+const multer = require("multer");
+const { Router } = require("express");
 
 const router = new Router();
 
@@ -51,4 +51,4 @@ const uploadFile = (req, res) => {
 
 router.post("/", uploadFile);
 
-export default router;
+module.exports = router;

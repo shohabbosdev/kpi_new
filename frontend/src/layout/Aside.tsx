@@ -13,7 +13,7 @@ const Aside = ({ sidebarOpen }: Props) => {
     <aside
       className={`${
         sidebarOpen ? "left-0" : "-left-60"
-      } xl:left-0 xl:flex zzz lg:py-2 lg:pl-2 w-60 fixed flex z-40 top-0 h-screen transition-position overflow-hidden bg-gray-100`}
+      } xl:left-0 xl:flex zzz lg:py-2 lg:pl-2 w-60 fixed flex z-40 top-0 h-screen transition-position overflow-hidden bg-gray-100 dark:bg-gray-800`}
     >
       <div className="aside lg:rounded-2xl flex-1 flex flex-col overflow-hidden">
         <div className="aside-brand flex flex-row h-14 items-center justify-between bg-gray-950 text-white">
@@ -33,8 +33,8 @@ const Aside = ({ sidebarOpen }: Props) => {
                     <NavLink
                       className={({ isActive }) =>
                         isActive
-                          ? "flex cursor-pointer py-3 aside-menu-item font-bold"
-                          : "flex cursor-pointer py-3 aside-menu-item"
+                          ? "flex cursor-pointer py-3 aside-menu-item font-bold bg-gray-700 dark:bg-gray-900"
+                          : "flex cursor-pointer py-3 aside-menu-item hover:bg-gray-700 dark:hover:bg-gray-900"
                       }
                       to={item.link}
                     >

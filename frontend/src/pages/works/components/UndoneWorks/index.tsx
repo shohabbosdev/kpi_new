@@ -63,7 +63,7 @@ const UndoneWorks = ({ works, sectors, sectorItems, deadlineOver }: Props) => {
           cols={[
             ["sector", "Bo'lim"],
             ["name", "Bo'lim yo'nalishi"],
-            ["rate", "Max ball"],
+            ["rate", "Maksimal ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
           renderSort={(key) => {

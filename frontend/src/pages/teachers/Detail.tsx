@@ -23,20 +23,13 @@ const Detail = () => {
   const [user, setUser] = React.useState<User | null>(null);
   const [works, setWorks] = React.useState<Works[]>([]);
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   const needs = {
     sectorItems: () => mainGet(ENDPOINTS.SECTOR_ITEMS),
     sectors: () => mainGet(ENDPOINTS.SECTORS),
   };
-  const store = useFetch<
-    | "deadlineForTeacher"
-    | "stats"
-    | "works"
-    | "chairs"
-    | "faculties"
-    | "deadlineForAssessor"
-  >(needs);
+  const store = useFetch(needs);
   const { sectorItems, deadlineForTeacher: deadline } = store;
 
   React.useEffect(() => {
@@ -48,37 +41,61 @@ const Detail = () => {
     )
       .then((res) => {
         setUser(res.user);
-        setWorks(res.works!);
+        setWorks(res.works || []);
       })
       .catch((error) => {
-        setError(error.response.data.msg || "No'malum xatolik");
+        const errorMessage = error.response?.data?.msg || error.message || "No'malum xatolik";
+        setError(errorMessage);
+        console.error("Error fetching user details:", error);
       })
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [id]);
 
   if (loading || sectorItems.loading) {
     return <Loader main />;
   }
+  
+  // Check if required data exists before proceeding
+  if (!sectorItems.data || !deadline.data) {
+    return <Loader main />;
+  }
+  
+  // Additional safety checks
+  if (!Array.isArray(sectorItems.data) || !Array.isArray(works)) {
+    return <div>Error: Invalid data format</div>;
+  }
+  
+  // Error state
+  if (error) {
+    return <div className="text-red-500 text-center py-10">Xatolik: {error}</div>;
+  }
+  
+  // Check if user data is available
+  if (!user) {
+    return <div className="text-center py-10">Foydalanuvchi ma'lumotlari topilmadi</div>;
+  }
+  
   const deadlineOvered = deadlineOver({
     start_date: deadline.data.start_date,
     end_date: deadline.data.end_date,
   });
-  const perCent = (works.length / sectorItems.data.length) * 100;
+  
+  const perCent = sectorItems.data.length > 0 
+    ? (works.length / sectorItems.data.length) * 100 
+    : 0;
   const accPoints = sum(works, deadlineOvered ? "given_rate" : "self_rate");
   const completed = accPoints > deadline.data.passing_rate;
 
-  return error ? (
-    <h1>{error}</h1>
-  ) : (
+  return (
     user && (
       <section className="py-5">
         <div className="flex justify-center">
           <img
             className="w-48 h-48 object-cover object-center rounded-full border border-gray-400 p-[1px]"
             src={user.avatar ? user.avatar : avatar}
-            alt=""
+            alt={user.fullName}
           />
         </div>
         <div className="gap-6 my-5 justify-between grid grid-cols-3">
@@ -97,8 +114,8 @@ const Detail = () => {
           <DashboardCard
             iconBgColor={completed ? "bg-green-100" : "bg-red-100"}
             iconColor={completed ? "text-green-600" : "text-red-600"}
-            text="o'tish bali"
-            title={`${deadline.data.passing_rate}`}
+            text="O'tish bali"
+            title={`${deadline.data ? deadline.data.passing_rate : 0}`}
             icon={
               completed
                 ? mdiCheckboxMarkedCirclePlusOutline
@@ -108,16 +125,16 @@ const Detail = () => {
         </div>
 
         <div className="text-xl">
-          <h3 className="text-2xl text-center font-semibold leading-normal mb-2 text-gray-800">
+          <h3 className="text-2xl text-center font-semibold leading-normal mb-2 text-gray-800 dark:text-white">
             {user.fullName}
           </h3>
-          <p className="text-center">
-            <b>Fakultet: </b> {user.faculty.name}
+          <p className="text-center dark:text-white">
+            <b>Fakultet: </b> {user.faculty?.name || "Ma'lumot yo'q"}
           </p>
-          <p className="text-center">
-            <b>Kafedra: </b> {user.chair.name}
+          <p className="text-center dark:text-white">
+            <b>Kafedra: </b> {user.chair?.name || "Ma'lumot yo'q"}
           </p>
-          <p className="text-center">
+          <p className="text-center dark:text-white">
             <b>Lavozim: </b> {user.post}
           </p>
         </div>

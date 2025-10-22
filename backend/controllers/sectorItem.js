@@ -1,6 +1,6 @@
-import SectorItemSchema from "../models/SectorItem";
+const SectorItemSchema = require("../models/SectorItem.js");
 
-export const createSectorItem = async (req, res) => {
+const createSectorItem = async (req, res) => {
   try {
     const doc = new SectorItemSchema(req.body);
 
@@ -15,7 +15,7 @@ export const createSectorItem = async (req, res) => {
   }
 };
 
-export const getSectorItems = async (req, res) => {
+const getSectorItems = async (req, res) => {
   try {
     const sectorItems = await SectorItemSchema.find().populate("sector").exec();
     res.json(sectorItems);
@@ -27,7 +27,7 @@ export const getSectorItems = async (req, res) => {
   }
 };
 
-export const getOneSectorItem = async (req, res) => {
+const getOneSectorItem = async (req, res) => {
   try {
     const { id } = req.params;
     const sectorItem = await SectorItemSchema.findOne({ _id: id });
@@ -45,7 +45,7 @@ export const getOneSectorItem = async (req, res) => {
   }
 };
 
-export const deleteSectorItem = async (req, res) => {
+const deleteSectorItem = async (req, res) => {
   try {
     const { id } = req.params;
     SectorItemSchema.findOneAndDelete({ _id: id }, (err, doc) => {
@@ -72,7 +72,7 @@ export const deleteSectorItem = async (req, res) => {
   }
 };
 
-export const updateSectorItem = async (req, res) => {
+const updateSectorItem = async (req, res) => {
   try {
     const { id } = req.params;
     const sectorItem = await SectorItemSchema.findOneAndUpdate(
@@ -97,4 +97,12 @@ export const updateSectorItem = async (req, res) => {
       msg: "Can't update sectorItem",
     });
   }
+};
+
+module.exports = {
+  createSectorItem,
+  getSectorItems,
+  getOneSectorItem,
+  deleteSectorItem,
+  updateSectorItem,
 };

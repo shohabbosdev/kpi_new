@@ -20,6 +20,9 @@ type RemoveType<Type> = Type extends
   | "counts"
   | "searchUsers"
   | "setSearchUsers"
+  | "theme"
+  | "setTheme"
+  | "toggleTheme"
   ? never
   : Type;
 
@@ -47,9 +50,11 @@ export interface StoreProps {
   stats: Data<Statistics[]>;
   deadlineForTeacher: Data<Deadline>;
   deadlineForAssessor: Data<Deadline>;
-  setData: <Type extends StoreKeyOf>(
-    ...args: [key: Type, data: StoreProps[Type]["data"]]
-  ) => void;
+  // Theme state
+  theme: 'light' | 'dark';
+  setTheme: (theme: 'light' | 'dark') => void;
+  toggleTheme: () => void;
+  setData: (key: StoreKeyOf, data: any) => void;
   setLoading: (key: StoreKeyOf | StoreKeyOf[]) => void;
   setError: (error: string | null, key: StoreKeyOf | StoreKeyOf[]) => void;
   setCounts: (counts: StoreProps["counts"]) => void;
@@ -74,6 +79,12 @@ const useStore = create(
     setCounts: (counts) => {
       set({ counts }, false, "setCounts");
     },
+    // Theme management
+    theme: 'light',
+    setTheme: (theme: 'light' | 'dark') => set({ theme }, false, "setTheme"),
+    toggleTheme: () => set((state) => ({ 
+      theme: state.theme === 'light' ? 'dark' : 'light' 
+    }), false, "toggleTheme"),
     reset: () =>
       set(
         {
@@ -98,6 +109,7 @@ const useStore = create(
             loading: true,
             error: null,
           },
+          theme: 'light', // Reset theme to light
         },
         false,
         "reset"

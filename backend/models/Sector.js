@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const SectorSchema = new mongoose.Schema({
   name: {
@@ -11,4 +11,4 @@ const SectorSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Sector", SectorSchema);
+module.exports = mongoose.model("Sector", SectorSchema);

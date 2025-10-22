@@ -1,6 +1,6 @@
-import { body } from "express-validator";
+const { body } = require("express-validator");
 
-export const createPostValidation = [
+const createPostValidation = [
   body("title", "Sarlavha kamida 3 ta belgidan iborat bo`lishi kerak")
     .isLength({ min: 3 })
     .isString(),
@@ -11,3 +11,7 @@ export const createPostValidation = [
   body("imageUrl", "Noto'g'ri rasm manzili kirilgan").optional().isString(),
   // body("source", "Noto'g'ri manzil kirilgan").optional().isURL(),
 ];
+
+module.exports = {
+  createPostValidation,
+};

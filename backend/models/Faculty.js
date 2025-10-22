@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const FacultySchema = new mongoose.Schema({
   name: {
@@ -11,4 +11,4 @@ const FacultySchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Faculty", FacultySchema);
+module.exports = mongoose.model("Faculty", FacultySchema);

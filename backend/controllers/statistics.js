@@ -1,11 +1,11 @@
-import mongoose from "mongoose";
-import UserSchema from "../models/User";
-import ChairSchema from "../models/Chair";
-import SectorItemsSchema from "../models/SectorItem";
-import WorkSchema from "../models/Work";
-import StatisticsSchema from "../models/Statistics";
+const mongoose = require("mongoose");
+const UserSchema = require("../models/User.js");
+const ChairSchema = require("../models/Chair.js");
+const SectorItemsSchema = require("../models/SectorItem.js");
+const WorkSchema = require("../models/Work.js");
+const StatisticsSchema = require("../models/Statistics.js");
 
-export const setStatistics = async (req, res) => {
+const setStatistics = async (req, res) => {
   try {
     const { goat } = req.body;
     if (goat === "Messi") {
@@ -41,7 +41,7 @@ export const setStatistics = async (req, res) => {
   }
 };
 
-export const getStatistics = async (req, res) => {
+const getStatistics = async (req, res) => {
   try {
     const params = req.query;
     const { sector, ...teacherParams } = params;
@@ -68,7 +68,7 @@ export const getStatistics = async (req, res) => {
   }
 };
 
-export const resetStats = async (req, res) => {
+const resetStats = async (req, res) => {
   try {
     await StatisticsSchema.updateMany({}, { $set: { given_rate: 0 } });
 
@@ -80,7 +80,7 @@ export const resetStats = async (req, res) => {
   }
 };
 
-export const setAssess = async (req, res) => {
+const setAssess = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
   try {
@@ -153,7 +153,7 @@ export const setAssess = async (req, res) => {
   }
 };
 
-export const updateStatsByWorks = async (req, res) => {
+const updateStatsByWorks = async (req, res) => {
   // const session = await mongoose.startSession();
   // session.startTransaction();
   try {
@@ -218,4 +218,12 @@ export const updateStatsByWorks = async (req, res) => {
       error,
     });
   }
+};
+
+module.exports = {
+  setStatistics,
+  getStatistics,
+  resetStats,
+  setAssess,
+  updateStatsByWorks,
 };

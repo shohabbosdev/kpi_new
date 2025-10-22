@@ -64,7 +64,7 @@ const Dashboard = () => {
           iconBgColor={completed ? "bg-green-100" : "bg-red-100"}
           iconColor={completed ? "text-green-600" : "text-red-600"}
           // text={`${completed ? "bajarildi" : "bajarilmadi"}`}
-          text="o'tish bali"
+          text="O'tish bali"
           title={`${deadline.data.passing_rate}`}
           icon={
             completed

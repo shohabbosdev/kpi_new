@@ -1,3 +1,5 @@
+import React from "react";
+
 interface MyTableProps<TData, TKey> {
   renderSort?: (key: keyof TKey, index: number) => React.ReactNode | null;
   success: boolean;
@@ -26,7 +28,7 @@ const MyTable = <TData, TKey>({
   onClickRow,
 }: MyTableProps<TData, TKey>) => {
   return (
-    <table className={`w-full text-sm text-left text-gray-500 ${className}`}>
+    <table className={`w-full text-sm text-left text-gray-500 dark:text-gray-300 ${className}`}>
       {isHeader ? (
         <thead
           className={`text-xs text-white uppercase ${
@@ -48,7 +50,7 @@ const MyTable = <TData, TKey>({
       ) : null}
       <tbody>
         {renderSort && (
-          <tr className="bg-white text-gray-900">
+          <tr className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
             {cols.map(([key], index: number) =>
               key ? (
                 <td className="p-2" key={key as string}>
@@ -62,7 +64,7 @@ const MyTable = <TData, TKey>({
           !data.length ? (
             <tr>
               <td colSpan={12}>
-                <h1 className="text-center text-xl uppercase py-10  font-bold text-red-600 bg-white">
+                <h1 className="text-center text-xl uppercase py-10 font-bold text-red-600 bg-white dark:bg-gray-800 dark:text-red-400">
                   Qidiruvingiz bo'yicha hech narsa topilmadi
                 </h1>
               </td>
@@ -70,8 +72,10 @@ const MyTable = <TData, TKey>({
           ) : (
             data.map((item, index) => (
               <tr
-                className={`border-b hover-bg-gray-100 text-gray-900 ${
-                  index % 2 === 0 ? "bg-gray-50" : "bg-white"
+                className={`border-b hover-bg-gray-100 text-gray-900 dark:text-white ${
+                  index % 2 === 0 
+                    ? "bg-gray-50 dark:bg-gray-700" 
+                    : "bg-white dark:bg-gray-800"
                 }`}
                 onClick={() => (onClickRow ? onClickRow(item) : undefined)}
                 key={index}

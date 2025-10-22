@@ -30,7 +30,7 @@ const SectorAccordionContent = ({ statItems }: Props) => {
           <p>Qo'yilgan ball</p>
         </div>
         <div className="col-span-1">
-          <p>Max ball</p>
+          <p>Maksimal ball</p>
         </div>
       </div>
       {(user.role === "manager"

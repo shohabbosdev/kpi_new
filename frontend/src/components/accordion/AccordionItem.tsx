@@ -25,7 +25,7 @@ const AccordionItem = ({
     <>
       <input type="checkbox" className="accordion-checkbox" id={sector._id} />
       <label
-        className="grid grid-cols-5 p-3 accordion-item gap-2"
+        className="grid grid-cols-5 p-3 accordion-item gap-2 dark:bg-gray-800 dark:text-white"
         htmlFor={sector._id}
       >
         <div className="flex gap-1 items-center col-span-2">

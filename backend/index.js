@@ -1,42 +1,45 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
+const express = require("express");
+const dotenv = require("dotenv");
+const cors = require("cors");
 
-import connectDB from "./config/db";
+const connectDB = require("./config/db.js");
 
-// Router imports
-import authRouter from "./router/auth";
-import checkAuth from "./middlewares/checkAuth";
-import uploadFileRouter from "./router/uploadFile";
-import uploadImgRouter from "./router/uploadImg";
-import sectorRouter from "./router/sector";
-import sectorItemRouter from "./router/sectorItem";
-import facultyRouter from "./router/faculty";
-import chairRouter from "./router/chair";
-import deadlineRouter from "./router/deadline";
-import workRouter from "./router/work";
-import statisticsRouter from "./router/statistics";
-import excelRouter from "./router/excel";
+// Routernig sozlamalari
+const authRouter = require("./router/auth.js");
+const checkAuth = require("./middlewares/checkAuth.js");
+const uploadFileRouter = require("./router/uploadFile.js");
+const uploadImgRouter = require("./router/uploadImg.js");
+const sectorRouter = require("./router/sector.js");
+const sectorItemRouter = require("./router/sectorItem.js");
+const facultyRouter = require("./router/faculty.js");
+const chairRouter = require("./router/chair.js");
+const deadlineRouter = require("./router/deadline.js");
+const workRouter = require("./router/work.js");
+const statisticsRouter = require("./router/statistics.js");
+const excelRouter = require("./router/excel.js");
 
 dotenv.config();
 const app = express();
 app.use(express.json());
 app.use(
   cors({
-    origin: ["https://kpi.jbnuu.uz"],
+    origin: ["https://kpi.jbnuu.uz", "http://localhost:9001"],
     credentials: true,
     optionsSuccessStatus: 200,
   })
 );
 app.use("/uploads", express.static("uploads"));
+
+// Connect to database
 connectDB();
+
 const PORT = process.env.PORT || 3000;
 
 const methodNotAllowedHandler = (req, res, next) => {
   res.status(405).json({ error: "Invalid request type." });
 };
 
-// ============= Router ================
+// ============= Routerlar ================
 app.use("/auth", authRouter);
 app.use("/api/upload", checkAuth, uploadFileRouter);
 app.use("/api/uploadImg", checkAuth, uploadImgRouter);
@@ -50,7 +53,7 @@ app.use("/api/statistics", statisticsRouter);
 app.use("/api/excel", excelRouter);
 app.all("*", methodNotAllowedHandler);
 
-// ============== Upload files ===============
+// ============== Fayllarni yuklash===============
 
 app.get("/", (req, res) => {
   res.send("Server running...");

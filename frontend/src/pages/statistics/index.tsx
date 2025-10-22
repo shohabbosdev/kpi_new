@@ -15,8 +15,10 @@ import { sum } from "../../utils/sum";
 import { mainGet } from "../../lib/main";
 import { ENDPOINTS } from "../../config/endpoints";
 import deadlineOver from "../../utils/deadlineOver";
+import useStore from "../../store";
 
 const Statistics = () => {
+  const { user } = useStore();
   const needs = {
     chairs: () => mainGet(ENDPOINTS.CHAIRS),
     sectors: () => mainGet(ENDPOINTS.SECTORS),
@@ -38,10 +40,17 @@ const Statistics = () => {
     faculties: () => mainGet(ENDPOINTS.FACULTIES),
   };
   const store = useFetch<
-    "deadlineForTeacher" | "works" | "deadlineForAssessor"
+    | "chairs"
+    | "sectors"
+    | "stats"
+    | "sectorItems"
+    | "faculties"
+    | "deadlineForTeacher"
+    | "works"
+    | "deadlineForAssessor"
+    | "counts"
   >(needs);
   const {
-    user,
     faculties: {
       loading: facultiesLoading,
       error: facultiesError,
@@ -69,7 +78,7 @@ const Statistics = () => {
       ? sum(statItems, deadlineOvered ? "given_rate" : "self_rate")
       : user.role === "faculty_manager"
       ? sum(statItems, deadlineOvered ? "given_rate" : "self_rate") /
-        chairs.filter((c) => c.faculty._id === statItems[0]?.faculty).length
+        chairs.filter((c: any) => c.faculty._id === statItems[0]?.faculty).length
       : calcSectorsRate(faculties, chairs, statItems, deadlineOvered);
 
   if (
@@ -130,10 +139,10 @@ const Statistics = () => {
               : "text-red-600"
           }
           // text={`${completed ? "bajarildi" : "bajarilmadi"}`}
-          text="o'tish bali"
+          text="O'tish bali"
           title={`${
             user.role === "manager"
-              ? sectors.find((s) => s._id === user.sector)?.rate || 0
+              ? sectors.find((s: any) => s._id === user.sector)?.rate || 0
               : deadline.passing_rate
           }`}
           icon={

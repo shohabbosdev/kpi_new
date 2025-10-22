@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const WorkSchema = new mongoose.Schema({
   text: {
@@ -46,4 +46,4 @@ const WorkSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Work", WorkSchema);
+module.exports = mongoose.model("Work", WorkSchema);

@@ -3,10 +3,13 @@ import ReactDOM from "react-dom/client";
 import Router from "./router/index.tsx";
 import "./styles/globals.css";
 import MyToaster from "./components/Toast.tsx";
+import ThemeProvider from "./components/ThemeProvider.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <MyToaster />
-    <Router />
+    <ThemeProvider>
+      <MyToaster />
+      <Router />
+    </ThemeProvider>
   </React.StrictMode>
 );

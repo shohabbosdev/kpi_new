@@ -10,7 +10,7 @@ export const checkAuth = async (
   setLoading: (value: boolean) => void,
   setData: <Type extends StoreKeyOf>(
     key: Type,
-    data: StoreProps[Type]["data"]
+    data: Type extends keyof StoreProps ? StoreProps[Type] extends { data: infer D } ? D : never : never
   ) => void
 ) => {
   if (getToken()) {

@@ -32,10 +32,10 @@ const AccordionContent = ({ sector_id, works }: Props) => {
           <p>Nomi</p>
         </div>
         <div className="col-span-3">
-          <p>Text</p>
+          <p>Matn</p>
         </div>
         <div className="col-span-2">
-          <p>File</p>
+          <p>Fayl</p>
         </div>
         <div className="col-span-1">
           <p>Qo'ygan bali</p>
@@ -44,7 +44,7 @@ const AccordionContent = ({ sector_id, works }: Props) => {
           <p>Qo'yilgan ball</p>
         </div>
         <div className="col-span-1">
-          <p>Max ball</p>
+          <p>Maksimal ball</p>
         </div>
       </div>
       {!filteredWorks.length ? (

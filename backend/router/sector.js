@@ -1,13 +1,13 @@
-import { Router } from "express";
+const { Router } = require("express");
 
-import checkAuth from "../middlewares/checkAuth";
-import {
+const checkAuth = require("../middlewares/checkAuth.js");
+const {
   createSector,
   deleteSector,
   getOneSector,
   getSectors,
   updateSector,
-} from "../controllers/sector";
+} = require("../controllers/sector.js");
 
 const router = new Router();
 
@@ -17,4 +17,4 @@ router.get("/:id", checkAuth, getOneSector);
 router.delete("/:id", checkAuth, deleteSector);
 router.patch("/:id", checkAuth, updateSector);
 
-export default router;
+module.exports = router;

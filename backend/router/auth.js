@@ -1,5 +1,5 @@
-import { Router } from "express";
-import {
+const { Router } = require("express");
+const {
   deleteUser,
   getMe,
   getUser,
@@ -13,11 +13,11 @@ import {
   updateTeachersByHemis,
   writeTeacherToDB,
   writeTeachersToDB,
-} from "../controllers/auth";
-import checkAuth from "../middlewares/checkAuth";
-import { registerValidation } from "../validations/auth";
-import handleValidationErrors from "../middlewares/handleValidationErrors";
-import checkPermission from "../middlewares/checkPermission";
+} = require("../controllers/auth.js");
+const checkAuth = require("../middlewares/checkAuth.js");
+const { registerValidation } = require("../validations/auth.js");
+const handleValidationErrors = require("../middlewares/handleValidationErrors.js");
+const checkPermission = require("../middlewares/checkPermission.js");
 
 const router = new Router();
 
@@ -90,4 +90,4 @@ router.post(
   updateTeachersByHemis
 );
 
-export default router;
+module.exports = router;

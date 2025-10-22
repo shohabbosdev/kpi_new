@@ -1,8 +1,8 @@
-import { Router } from "express";
+const { Router } = require("express");
 
-import checkAuth from "../middlewares/checkAuth";
-import { exportFile } from "../controllers/excel";
-import checkPermission from "../middlewares/checkPermission";
+const checkAuth = require("../middlewares/checkAuth.js");
+const { exportFile } = require("../controllers/excel.js");
+const checkPermission = require("../middlewares/checkPermission.js");
 
 const router = new Router();
 
@@ -19,4 +19,4 @@ router.get(
   exportFile
 );
 
-export default router;
+module.exports = router;

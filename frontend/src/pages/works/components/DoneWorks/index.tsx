@@ -76,13 +76,13 @@ const DoneWorks = ({ works, sectors, deadlineOver }: Props) => {
             return name;
           }}
           cols={[
-            ["text", "Text"],
-            ["files", "File"],
+            ["text", "Matn"],
+            ["files", "Fayl"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["self_rate", "Qo'ygan bali"],
             ["given_rate", "Qo'yilgan ball"],
-            ["max_rate", "Max ball"],
+            ["max_rate", "Maksimal ball"],
             ["comment", "Izoh"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
@@ -137,7 +137,7 @@ const DoneWorks = ({ works, sectors, deadlineOver }: Props) => {
                     <Link
                       className="max-w-[180px] text-ellipsis overflow-hidden"
                       key={index}
-                      to={`https://tsc.jbnuu.uz/${file}`}
+                      to={`https://kpi.jbnuu.uz/${file}`}
                     >
                       {file.split("uploads/")[1]}
                     </Link>

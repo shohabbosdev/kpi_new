@@ -31,8 +31,6 @@ const NotAssessed = ({
   setParams,
   total,
 }: Props) => {
-  const limit = 5;
-
   return (
     <div className="mx-auto mt-5">
       <SectionTitle
@@ -50,13 +48,14 @@ const NotAssessed = ({
           }}
           success={false}
           cols={[
+            ["#", "T/R"],
             ["text", "Text"],
             // ["files", "File"],
             ["sector", "Bo'lim"],
             ["sector_item", "Bo'lim yo'nalishi"],
             ["user", "Bajaruvchi"],
             ["self_rate", "Qo'ygan bali"],
-            ["max_rate", "Max ball"],
+            ["max_rate", "Maksimal ball"],
             !deadlineOver ? ["editors", ""] : ["", ""],
           ]}
           renderSort={(key) => {
@@ -64,7 +63,11 @@ const NotAssessed = ({
               return <ShowUsers type={"notAssessed"} setParams={setParams} />;
             }
           }}
-          render={(key, data) => {
+          render={(key, data, index) => {
+            if (key === "#") {
+              // Calculate serial number based on current page and limit
+              return (params.page - 1) * params.limit + index + 1;
+            }
             if (key === "user") {
               return data["user"]["fullName"];
             }
@@ -76,7 +79,7 @@ const NotAssessed = ({
             //           className="max-w-[180px] text-ellipsis overflow-hidden"
             //           key={index}
             //           target="_blank"
-            //           to={`https://tsc.jbnuu.uz/${file}`}
+            //           to={`https://kpi.jbnuu.uz/${file}`}
             //         >
             //           {file.split("uploads/")[1]}
             //         </Link>
@@ -110,9 +113,9 @@ const NotAssessed = ({
           data={works}
         />
       </div>
-      {Math.ceil(total / limit) > 1 && (
+      {Math.ceil(total / params.limit) > 1 && (
         <Pagination
-          allPages={Math.ceil(total / limit) || limit}
+          allPages={Math.ceil(total / params.limit) || params.limit}
           setCurrentPage={(page: number) =>
             setParams((prev) => ({
               ...prev,

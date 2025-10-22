@@ -1,16 +1,16 @@
-import { Router } from "express";
+const { Router } = require("express");
 
-import checkAuth from "../middlewares/checkAuth";
-import {
+const checkAuth = require("../middlewares/checkAuth.js");
+const {
   createWork,
   deleteWork,
   getOneWork,
   getUncheckedWorksBySectors,
   getWorks,
   updateWork,
-} from "../controllers/work";
-import checkPermission from "../middlewares/checkPermission";
-import deadline from "../middlewares/deadline";
+} = require("../controllers/work.js");
+const checkPermission = require("../middlewares/checkPermission.js");
+const deadline = require("../middlewares/deadline.js");
 
 const router = new Router();
 
@@ -38,4 +38,4 @@ router.patch(
   updateWork
 );
 
-export default router;
+module.exports = router;

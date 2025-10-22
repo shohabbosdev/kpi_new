@@ -5,6 +5,7 @@ import Icon from "../components/Icon";
 import { Link, useNavigate } from "react-router-dom";
 import logout from "../utils/logout";
 import useStore from "../store";
+import ThemeToggle from "../components/ThemeToggle";
 
 const Navbar = ({
   sidebarOpen,
@@ -17,7 +18,7 @@ const Navbar = ({
   const { user, reset } = useStore();
   return (
     <nav
-      className={`xl:pl-60  top-0 inset-x-0 fixed h-14 z-30 transition-position w-screen lg:w-auto bg-gray-100 ${
+      className={`xl:pl-60  top-0 inset-x-0 fixed h-14 z-30 transition-position w-screen lg:w-auto bg-gray-100 dark:bg-gray-800 ${
         sidebarOpen ? "ml-60" : ""
       }`}
     >
@@ -34,9 +35,10 @@ const Navbar = ({
             </span>
           </div>
         </div>
-        <div className="max-h-screen-menu  w-auto flex shadow-none profile-dropdown-button">
-          <div className="flex items-center relative cursor-pointer navbar-item-label mr-3">
-            <div className="flex items-center bg-slate-200 text-slate-700 font-medium p-2 border rounded-full">
+        <div className="max-h-screen-menu w-auto flex shadow-none profile-dropdown-button items-center space-x-2 pr-3">
+          <ThemeToggle />
+          <div className="flex items-center relative cursor-pointer navbar-item-label">
+            <div className="flex items-center bg-slate-200 dark:bg-gray-700 text-slate-700 dark:text-gray-200 font-medium p-2 border rounded-full">
               {user.avatar && (
                 <div className="w-6 h-6 mr-1 inline-flex">
                   <img
@@ -46,16 +48,16 @@ const Navbar = ({
                   />
                 </div>
               )}
-              <span className="px-2 transition-colors">{user.fullName}</span>
+              <span className="px-2 transition-colors hidden md:inline">{user.fullName}</span>
               <span className="justify-center items-center w-6 h-6 inline-flex transition-colors">
                 <Icon size={16} path={mdiChevronDown} />
               </span>
             </div>
             <div
-              className={`${"hidden"} profile-dropdown-menu text-sm border-b border-gray-100 border bg-white absolute top-full right-0 w-full z-20 rounded-lg shadow-lg min-w-max`}
+              className={`${"hidden"} profile-dropdown-menu text-sm border-b border-gray-100 dark:border-gray-700 border bg-white dark:bg-gray-800 absolute top-full right-0 w-full z-20 rounded-lg shadow-lg min-w-max`}
             >
               <Link
-                className="flex items-center relative cursor-pointer navbar-item-label py-2 px-3 "
+                className="flex items-center relative cursor-pointer navbar-item-label py-2 px-3 hover:bg-gray-100 dark:hover:bg-gray-700"
                 to="/profile"
               >
                 <div className="flex items-center ">
@@ -67,10 +69,10 @@ const Navbar = ({
                   </span>
                 </div>
               </Link>
-              <hr className="block lg:my-0.5 border-t border-gray-100" />
+              <hr className="block lg:my-0.5 border-t border-gray-100 dark:border-gray-700" />
               <button
                 onClick={() => logout(navigate, reset)}
-                className="block lg:flex items-center relative cursor-pointer navbar-item-label py-2 px-3 w-full"
+                className="block lg:flex items-center relative cursor-pointer navbar-item-label py-2 px-3 w-full hover:bg-gray-100 dark:hover:bg-gray-700"
               >
                 <div className="flex items-center ">
                   <span className="inline-flex justify-center items-center w-6 h-6 transition-colors">

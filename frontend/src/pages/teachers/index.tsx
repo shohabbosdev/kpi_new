@@ -27,10 +27,11 @@ interface Params {
   fullName: string;
   email: string;
 }
-let limit = 10;
+
 const Teachers = () => {
   const firstFetch = React.useRef(true);
   const fetchWithoutPage = React.useRef(false);
+  const [limit, ] = React.useState(10);
   const needs = {
     faculties: () => mainGet(ENDPOINTS.FACULTIES),
     chairs: () => mainGet(ENDPOINTS.CHAIRS),
@@ -172,14 +173,14 @@ const Teachers = () => {
             to="/add"
             className="text-xl font-medium bg-indigo-600 text-white px-5 py-2 rounded-full hover:bg-indigo-800"
           >
-            Add teacher
+            O'qituvchi qo'shish
           </Link>
         ) : (
           <button
             className="text-xl font-medium bg-indigo-600 text-white px-5 py-2 rounded-full hover:bg-indigo-800"
             onClick={handleExport}
           >
-            Export excel
+            Excelga yuklash
           </button>
         )}
       </div>
@@ -192,6 +193,7 @@ const Teachers = () => {
             return name;
           }}
           cols={[
+            ["#", "T/R"],
             user.role === "personnel" ? ["email", "ID"] : ["", ""],
             ["fullName", "F.I.SH"],
             ["post", "Lavozim"],
@@ -294,7 +296,11 @@ const Teachers = () => {
               );
             }
           }}
-          render={(key, data) => {
+          render={(key, data, index) => {
+            if (key === "#") {
+              // Calculate serial number based on current page and limit
+              return (params.page - 1) * limit + index + 1;
+            }
             if (key === "faculty") {
               return (
                 <span>

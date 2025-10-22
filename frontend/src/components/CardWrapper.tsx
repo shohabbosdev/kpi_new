@@ -9,7 +9,7 @@ const CardWrapper = ({
 }) => {
   return (
     <div
-      className={`bg-white flex rounded-2xl flex-col p-6 shadow-md hover:shadow-sm ${className}`}
+      className={`bg-white dark:bg-gray-800 flex rounded-2xl flex-col p-6 shadow-md hover:shadow-sm ${className}`}
     >
       {children}
     </div>

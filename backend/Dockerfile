@@ -1,5 +1,4 @@
-
-FROM node:18-alpine
+FROM node:18
 
 RUN mkdir app
 
@@ -10,10 +9,6 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . ./
-
-RUN npm install esm
-
-RUN npm i node-telegram-bot-api
 
 ENV HOST=0.0.0.0
 

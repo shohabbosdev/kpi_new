@@ -1,14 +1,14 @@
-import { Router } from "express";
-import {
+const { Router } = require("express");
+const {
   getStatistics,
   resetStats,
   setAssess,
   setStatistics,
   updateStatsByWorks,
-} from "../controllers/statistics";
-import checkAuth from "../middlewares/checkAuth";
-import checkPermission from "../middlewares/checkPermission";
-import deadline from "../middlewares/deadline";
+} = require("../controllers/statistics.js");
+const checkAuth = require("../middlewares/checkAuth.js");
+const checkPermission = require("../middlewares/checkPermission.js");
+const deadline = require("../middlewares/deadline.js");
 
 const router = new Router();
 
@@ -29,4 +29,4 @@ router.post(
 );
 router.post("/reset", checkAuth, checkPermission(["admin"]), resetStats);
 
-export default router;
+module.exports = router;

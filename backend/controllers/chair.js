@@ -1,6 +1,6 @@
-import ChairSchema from "../models/Chair";
+const ChairSchema = require("../models/Chair.js");
 
-export const createChair = async (req, res) => {
+const createChair = async (req, res) => {
   try {
     const doc = new ChairSchema(req.body);
 
@@ -15,7 +15,7 @@ export const createChair = async (req, res) => {
   }
 };
 
-export const getChairs = async (req, res) => {
+const getChairs = async (req, res) => {
   const params = req.query;
   try {
     const chairs = await ChairSchema.find(params).populate("faculty");
@@ -28,7 +28,7 @@ export const getChairs = async (req, res) => {
   }
 };
 
-export const getOneChair = async (req, res) => {
+const getOneChair = async (req, res) => {
   try {
     const { id } = req.params;
     const chair = await ChairSchema.findOne({ _id: id });
@@ -46,7 +46,7 @@ export const getOneChair = async (req, res) => {
   }
 };
 
-export const deleteChair = async (req, res) => {
+const deleteChair = async (req, res) => {
   try {
     const { id } = req.params;
     ChairSchema.findOneAndDelete({ _id: id }, (err, doc) => {
@@ -73,7 +73,7 @@ export const deleteChair = async (req, res) => {
   }
 };
 
-export const updateChair = async (req, res) => {
+const updateChair = async (req, res) => {
   try {
     const { id } = req.params;
     const chair = await ChairSchema.findOneAndUpdate({ _id: id }, req.body, {
@@ -94,4 +94,12 @@ export const updateChair = async (req, res) => {
       msg: "Can't update chair",
     });
   }
+};
+
+module.exports = {
+  createChair,
+  getChairs,
+  getOneChair,
+  deleteChair,
+  updateChair,
 };

@@ -1,4 +1,4 @@
-export default (permissions) => {
+module.exports = (permissions) => {
   return (req, res, next) => {
     if (permissions.includes(req.role)) {
       next();

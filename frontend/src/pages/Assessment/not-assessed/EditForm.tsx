@@ -47,7 +47,7 @@ const EditForm = ({
       sectorItems.find((sector) => sector._id === work.sector_item._id)?.rate!
     ) {
       return toast.error(
-        "O'z bahoyingiz max balldan katta bo'lishi mumkin emas"
+        "O'z bahoyingiz maksimal belgilangan balldan katta bo'lishi mumkin emas"
       );
     }
 
@@ -113,7 +113,7 @@ const EditForm = ({
                 <div className="flex gap-2" key={index}>
                   <Link
                     target="_blank"
-                    to={`https://tsc.jbnuu.uz/${f.path}`}
+                    to={`http://localhost:5000/${f.path}`}
                     className="text-lg text-gray-500 dark:text-gray-400"
                   >
                     {f.filename}

@@ -66,7 +66,7 @@ const CreateUsers = () => {
   };
   return (
     <div className="flex flex-col gap-5">
-      <h3 className="text-4xl text-slate-700">Create User</h3>
+      <h3 className="text-4xl text-slate-700">Foydalanuvchi yaratish</h3>
       <div>
         <Input onChange={(e) => handleChange(e, "fullName")} text="Full Name" />
       </div>

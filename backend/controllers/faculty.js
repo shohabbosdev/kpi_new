@@ -1,6 +1,6 @@
-import FacultySchema from "../models/Faculty";
+const FacultySchema = require("../models/Faculty.js");
 
-export const createFaculty = async (req, res) => {
+const createFaculty = async (req, res) => {
   try {
     const doc = new FacultySchema(req.body);
 
@@ -15,7 +15,7 @@ export const createFaculty = async (req, res) => {
   }
 };
 
-export const getFaculties = async (req, res) => {
+const getFaculties = async (req, res) => {
   try {
     const faculties = await FacultySchema.find();
     res.json(faculties);
@@ -27,7 +27,7 @@ export const getFaculties = async (req, res) => {
   }
 };
 
-export const getOneFaculty = async (req, res) => {
+const getOneFaculty = async (req, res) => {
   try {
     const { id } = req.params;
     const faculty = await FacultySchema.findOne({ _id: id });
@@ -45,7 +45,7 @@ export const getOneFaculty = async (req, res) => {
   }
 };
 
-export const deleteFaculty = async (req, res) => {
+const deleteFaculty = async (req, res) => {
   try {
     const { id } = req.params;
     FacultySchema.findOneAndDelete({ _id: id }, (err, doc) => {
@@ -72,7 +72,7 @@ export const deleteFaculty = async (req, res) => {
   }
 };
 
-export const updateFaculty = async (req, res) => {
+const updateFaculty = async (req, res) => {
   try {
     const { id } = req.params;
     const faculty = await FacultySchema.findOneAndUpdate(
@@ -97,4 +97,12 @@ export const updateFaculty = async (req, res) => {
       msg: "Can't update faculty",
     });
   }
+};
+
+module.exports = {
+  createFaculty,
+  getFaculties,
+  getOneFaculty,
+  deleteFaculty,
+  updateFaculty,
 };

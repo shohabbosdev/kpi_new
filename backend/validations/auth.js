@@ -1,6 +1,6 @@
-import { body } from "express-validator";
+const { body } = require("express-validator");
 
-export const registerValidation = [
+const registerValidation = [
   body("email", "Noto'g'ri email")
     .notEmpty()
     .withMessage("Login kiritilishi lozim"),
@@ -10,3 +10,7 @@ export const registerValidation = [
   body("fullName").notEmpty().withMessage("Ism kiritilishi lozim"),
   body("post", "Lavozim kiritilishi lozim").notEmpty(),
 ];
+
+module.exports = {
+  registerValidation,
+};

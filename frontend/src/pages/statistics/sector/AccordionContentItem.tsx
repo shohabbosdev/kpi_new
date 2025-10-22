@@ -13,20 +13,20 @@ const SectorAccordionContentItem = ({
     <div
       className={`grid grid-cols-5 gap-3 accordion-content-item ${
         type === "success"
-          ? "bg-green-50"
+          ? "bg-green-50 dark:bg-green-900/30"
           : type === "warning"
-          ? "bg-yellow-50"
-          : "bg-red-50"
+          ? "bg-yellow-50 dark:bg-yellow-900/30"
+          : "bg-red-50 dark:bg-red-900/30"
       }`}
     >
       <div className="col-span-3">
-        <p>{name}</p>
+        <p className="dark:text-white">{name}</p>
       </div>
       <div className="col-span-1">
-        <p>{isNaN(given_rate) ? 0 : given_rate}</p>
+        <p className="dark:text-white">{isNaN(given_rate) ? 0 : given_rate}</p>
       </div>
       <div className="col-span-1">
-        <p>{maxRate}</p>
+        <p className="dark:text-white">{maxRate}</p>
       </div>
     </div>
   );
